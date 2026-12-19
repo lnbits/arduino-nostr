@@ -1,4 +1,4 @@
-<div class="profile" data-selected="standard">
+<div class="profile" data-selected="standard" hidden>
 <div class="picker" role="group" aria-label="Memory profile">
 <button data-profile="standard" aria-pressed="true">Standard</button>
 <button data-profile="psram" aria-pressed="false">PSRAM</button>
@@ -15,7 +15,7 @@
 <text x="44" y="60" font-size="12" font-weight="700">ESP32</text>
 <text x="194" y="24">Relay 1</text><text x="194" y="59">Relay 2</text><text class="extra" x="194" y="94">Relay 3</text></g>
 </svg>
-<div class="figures" aria-live="polite"><div><strong id="connections">2</strong>Active relays</div><div><strong id="limit">8 KiB</strong>Message limit</div><div><strong id="pool">8 KiB</strong>Receive pool</div></div>
+<div class="figures" aria-live="polite"><div><strong id="connections">2</strong>Max active relays</div><div><strong id="limit">8 KiB</strong>Message limit</div><div><strong id="pool">8 KiB</strong>Receive pool</div></div>
 </div>
 <div class="snippet"><code id="config">Nostr::Config config(Nostr::Profile::Standard);</code><button class="copy" aria-label="Copy configuration">Copy</button></div>
 </div>

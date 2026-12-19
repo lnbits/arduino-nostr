@@ -26,17 +26,17 @@ pages = {
     "index": (
         "Get started",
         "README.md",
-        "Install the library, choose a memory profile and read a public note.",
-    ),
-    "projects": (
-        "Project ideas",
-        "docs/projects.md",
-        "Build a relay monitor, an AMOLED desk display or a two-board telemetry link.",
+        "Install Arduino Nostr on an ESP32 and read a public note without a key.",
     ),
     "examples": (
         "Example sketches",
         "docs/examples.md",
-        "Configure, compile and run all nine Arduino and PlatformIO projects.",
+        "Download sketches and PlatformIO projects, set credentials and interpret Serial Monitor output.",
+    ),
+    "projects": (
+        "Project guides",
+        "docs/projects.md",
+        "Build a relay monitor, an AMOLED desk display or a two-board telemetry link.",
     ),
     "migration": (
         "Upgrade from 0.2",
@@ -48,29 +48,14 @@ pages = {
         "docs/index.md",
         "Client lifecycle, memory budgets, subscriptions, delivery, encryption and diagnostics.",
     ),
-    "testing": (
-        "Testing",
-        "docs/testing.md",
-        "Run the desktop simulator, native tests and controlled hardware qualification.",
-    ),
-    "results": (
-        "Hardware results",
-        "docs/results/README.md",
-        "Review recorded measurements, failed trials and current qualification status.",
-    ),
     "dependencies": (
-        "Dependencies",
+        "Boards and libraries",
         "docs/dependencies.md",
-        "Check cryptography sources, licenses, toolchains and protocols.",
+        "Choose board settings, install the optional display library and find licenses.",
     ),
 }
 groups = {"Guides": list(pages)[:4], "Reference": list(pages)[4:]}
 locations = {value[1]: key for key, value in pages.items()}
-trends = {
-    f"docs/results/soak-{board}{suffix}": f"assets/soak-{board}{suffix}"
-    for board in ("standard", "s3")
-    for suffix in ("-minutes.csv", ".svg")
-}
 sketches = {p.stem: p.read_text() for p in sorted((root / "examples").glob("*/*.ino"))}
 md = MarkdownIt("commonmark", {"html": False}).enable("table")
 format_code = HtmlFormatter(nowrap=True)
@@ -86,8 +71,6 @@ icons = {
     "examples": "M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18",
     "migration": "M3 7h17l-5-5M21 17H4l5 5",
     "api": "M9 3H7v6l-3 3 3 3v6h2M15 3h2v6l3 3-3 3v6h-2",
-    "testing": "M8 3h8m-6 0v7L4 20h16l-6-10V3M8 14h8",
-    "results": "M3 20h18M6 16V9m6 7V3m6 13v-5",
     "dependencies": "M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10",
 }
 
@@ -115,8 +98,8 @@ def relink(text, path, suffix, absolute=False):
             raise ValueError(f"Invalid link in {path}: {source}")
         if source in locations:
             target = locations[source] + suffix
-        elif source in trends:
-            target = trends[source]
+        elif source.startswith("docs/maintainers/"):
+            raise ValueError(f"Maintainer link in user guide {path}: {source}")
         elif source.endswith(".ino") and path == pages["examples"][1]:
             target = "downloads/" + Path(source).name
         elif source.endswith(".ino"):
@@ -162,6 +145,9 @@ def render(slug, source, path, search):
         )
     tokens = md.parse(relink(source, path, ".html"))
     toc = []
+    codes = {"diagnostics": "Error code", "publishing": "Outcome"}
+    ref = ""
+    row = None
     for i, t in enumerate(tokens):
         if t.type == "heading_open":
             title = tokens[i + 1].content.replace("`", "")
@@ -170,21 +156,43 @@ def render(slug, source, path, search):
             if t.tag != "h1":
                 toc.append((t.tag, ref, title))
             search.append([title, pages[slug][0], slug + ".html#" + ref])
+        elif slug == "api" and ref in codes:
+            # Let a search for a Serial Monitor code land on its own advice.
+            if t.type == "table_open":
+                t.attrSet("class", "codes")
+            elif t.type == "tr_open" and tokens[i + 1].type == "td_open":
+                row, cells = t, []
+            elif row is not None and t.type == "inline":
+                cells.append(t.content.strip("`"))
+            elif row is not None and t.type == "tr_close":
+                number, name, _ = cells
+                label = f"{codes[ref]} {number}"
+                anchor = slugify(label)
+                row.attrSet("id", anchor)
+                search.append([f"{label} · {name}", pages[slug][0], f"api.html#{anchor}"])
+                row = None
     md.renderer.rules["fence"] = fence
     body = md.renderer.render(tokens, md.options, {})
-    body = body.replace("<table>", '<div class="table" tabindex="0"><table>').replace(
+    body = body.replace("<table", '<div class="table" tabindex="0"><table').replace(
         "</table>", "</table></div>"
     )
     if slug in ("index", "examples"):
         intro = (
             f'<div class="actions"><a class="primary" download href="downloads/{arduino}">'
-            f'{icon("download")}Arduino ZIP</a>'
+            f'{icon("download")}Arduino library ZIP</a>'
         )
         if slug == "index":
-            intro += '<a href="examples.html">PlatformIO projects →</a></div>'
-            intro += (templates / "profiles.html").read_text()
+            intro += (
+                '<a download href="downloads/ReadNote-PlatformIO.zip">'
+                f'{icon("download")}ReadNote for PlatformIO</a></div>'
+            )
+            # The Markdown guides keep a static comparison. On the site the
+            # interactive picker replaces that table when scripts are enabled.
+            start = body.index('<h2 id="choose-a-memory-profile">')
+            table = body.index('<div class="table"', start)
+            body = body[:table] + (templates / "profiles.html").read_text() + body[table:]
         else:
-            intro += '<a href="projects.html">Project ideas →</a></div>'
+            intro += '<a href="projects.html">Project guides →</a></div>'
         body = body.replace("</p>", "</p>" + intro, 1)
     if slug == "examples":
         for name, sketch in sketches.items():
@@ -197,7 +205,9 @@ def render(slug, source, path, search):
                 + code_panel(sketch, name + ".ino")
                 + "</details>"
             )
-            end = body.index("</p>", body.index(pattern)) + 4
+            end = body.find("<h2 ", body.index(pattern) + len(pattern))
+            if end == -1:
+                end = len(body)
             body = body[:end] + extra + body[end:]
     if slug == "api":
         body += (
@@ -216,9 +226,6 @@ def template(slug, content, toc):
         for name in names:
             here = ' aria-current="page"' if name == slug else ""
             nav += f'<a href="{name}.html"{here}>{icon(name)}{pages[name][0]}</a>'
-    nav += "<h2>LLM files</h2>"
-    for name in ("llms.txt", "llms-full.txt"):
-        nav += f'<a href="{name}">{icon("file")}{name}</a>'
     side = "<h2>On this page</h2>" if toc else ""
     for level, ref, label in toc:
         side += f'<a class="{level}" href="#{ref}">{html.escape(label)}</a>'
@@ -246,14 +253,22 @@ def template(slug, content, toc):
 
 def generate():
     files, search = {}, []
-    for source, name in trends.items():
-        if (root / source).is_file():
-            files[name] = (root / source).read_text()
     for slug, (_, path, description) in pages.items():
         source = (root / path).read_text()
+        if slug == "index":
+            # The repository README links to the site. Here we offer the ZIPs directly.
+            source = source.replace(f"[Arduino and PlatformIO downloads]({base})\n\n", "")
         body, toc = render(slug, source, path, search)
         files[slug + ".html"] = template(slug, body, toc)
         article = relink(source, path, ".md", absolute=True)
+        if slug == "index":
+            article = article.replace(
+                "\n## Read a public note",
+                f"\n[Arduino library ZIP]({base}downloads/{arduino}) · "
+                f"[ReadNote for PlatformIO]({base}downloads/ReadNote-PlatformIO.zip)\n"
+                "\n## Read a public note",
+                1,
+            )
         if slug == "examples":
             article = article.replace(
                 "Nostr ZIP", f"[Nostr ZIP]({base}downloads/{arduino})", 1
@@ -282,8 +297,8 @@ def generate():
         "const sections = " + json.dumps(search, indent=2) + ";\n"
     )
     summary = (
-        f"# Arduino Nostr\n\n> ESP32 Arduino library {version} with a portable C++ core. "
-        "Verified Nostr events over secure WebSockets, relay pools and private messaging.\n\n"
+        f"# Arduino Nostr\n\n> Arduino Nostr {version} for ESP32. "
+        "Read public notes, publish events and exchange private messages.\n\n"
         "The v2 API replaces 0.2.x. Use Nostr::Client and call loop() frequently. "
         "Standard supports two active relays and an 8 KiB shared buffer. "
         "PSRAM supports three with 32 KiB each. Use disposable keys for experiments.\n"
@@ -305,7 +320,7 @@ def generate():
             text,
         ):
             raise ValueError(f"Local data found in {name}")
-    return files
+    return files, search
 
 
 class CheckLinks(HTMLParser):
@@ -325,12 +340,25 @@ class CheckLinks(HTMLParser):
                 self.links.append(attrs[attr])
 
 
-def check_links(files):
+def check_links(files, search):
+    # The deployment uploads the whole site directory, including unlinked files.
+    obsolete = [
+        path.relative_to(site).as_posix()
+        for pattern in ("*.html", "*.md", "assets/soak-*")
+        for path in site.glob(pattern)
+        if path.relative_to(site).as_posix() not in files
+    ]
+    if obsolete:
+        raise ValueError(f"Unexpected files in the Pages upload: {sorted(obsolete)}")
     parsed = {}
     for slug in pages:
         name = slug + ".html"
         parsed[name] = CheckLinks()
         parsed[name].feed(files[name])
+    for _, _, href in search:
+        target, anchor = href.split("#")
+        if anchor not in parsed[target].anchors:
+            raise ValueError(f"Missing search target {href}")
     for name, page in parsed.items():
         for href in page.links:
             url = urlsplit(href)
@@ -346,6 +374,9 @@ def check_links(files):
             if path not in files and not (site / path).is_file():
                 raise ValueError(f"Missing target in {name} for {path}")
     with ZipFile(downloads / arduino) as package:
+        guides = {f"Nostr/{source}" for source in locations if source.startswith("docs/")}
+        if {name for name in package.namelist() if name.startswith("Nostr/docs/")} != guides:
+            raise ValueError("Arduino ZIP documentation differs from the public guides")
         for name, code in sketches.items():
             if code not in files["llms-full.txt"]:
                 raise ValueError(f"Missing example {name}")
@@ -370,8 +401,8 @@ def main():
     build()
     for name, code in sketches.items():
         (downloads / f"{name}.ino").write_text(code)
-    files = generate()
-    check_links(files)
+    files, search = generate()
+    check_links(files, search)
     for name, body in files.items():
         path = site / name
         if args.check:

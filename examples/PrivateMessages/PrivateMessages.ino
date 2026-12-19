@@ -12,21 +12,39 @@ Nostr::Client nostr;
 // Use only a disposable test identity. Do not print the private key.
 Nostr::Key key;
 const char *testSecretHex = "";
+const char *recipient = ""; // A hex public key with a signed kind 10050 inbox list.
+bool sending = false;
 
-void onResult(const char *url, const char *id, Nostr::Delivery status,
-              const char *reason, Nostr::Copy copy) {
-  Serial.printf("Relay %s event %.8s outcome %u copy %u\n",
-                url, id, unsigned(status), unsigned(copy));
+void onResult(const char *url, const char *, Nostr::Delivery status,
+              const char *, Nostr::Copy copy) {
+  if (copy == Nostr::Copy::Public) return;
+
+  const bool sender = copy == Nostr::Copy::Sender;
+  const bool hasInbox = url && *url;
+  Serial.printf("%s copy ", sender ? "Sender" : "Recipient");
+  switch (status) {
+    case Nostr::Delivery::Accepted: Serial.println("accepted by relay."); break;
+    case Nostr::Delivery::Rejected: Serial.println("rejected by relay."); break;
+    case Nostr::Delivery::NotSent:
+      Serial.println(hasInbox ? "not sent." : "not sent. No inbox found.");
+      break;
+    case Nostr::Delivery::DeliveryUnknown:
+      Serial.println("delivery unknown. No automatic retry.");
+      break;
+  }
+
+  // A sender result ends the attempt, even if its acknowledgement was lost.
+  // Without a recipient inbox there will be no sender copy.
+  if (sender || !hasInbox) sending = false;
 }
 
-const char *recipient = ""; // A hex public key with a signed kind 10050 inbox list.
 void onMessage(const char *author, const char *text, uint64_t timestamp) {
   // Do not log the private contents.
   Serial.printf("Received a verified message from %.8s\n", author);
 }
 
 void onError(Nostr::Error error, const char *url) {
-  Serial.printf("Relay %s reported code %u\n", url, unsigned(error));
+  Serial.printf("%s reported code %u\n", url && *url ? url : "Inbox lookup", unsigned(error));
 }
 
 void setup() {
@@ -65,9 +83,15 @@ void setup() {
 }
 
 void loop() {
+  const bool wasSending = sending;
   nostr.loop();
-  if (Serial.read() == 'D' && !nostr.sendDirectMessage(recipient, "Test message")) {
-    Serial.println("Check recipient, size and memory.");
+  const int command = Serial.read();
+  if (wasSending) {
+    if (!sending) Serial.println("Press D to send a new message.");
+    else if (command == 'D') Serial.println("Still sending. Wait for the final result.");
+  } else if (command == 'D') {
+    sending = nostr.sendDirectMessage(recipient, "Test message");
+    if (!sending) Serial.println("Check recipient, size and memory.");
   }
   delay(1);
 }

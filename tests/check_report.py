@@ -15,7 +15,8 @@ sys.path.insert(0, str(root / "tools"))
 import board_results
 import checkpoint
 
-short = (root / "docs/results/qualification-s3.csv").read_text()
+results = root / "docs/maintainers/results"
+short = (results / "qualification-s3.csv").read_text()
 
 
 def evaluate(data, profile="psram", release=False, checkpoint=False):
@@ -313,7 +314,7 @@ class ReportTests(unittest.TestCase):
     def test_s3_lost_ack_capture(self):
         # Deliberate loss in the two-minute on-board regression must remain
         # visible even though both later failovers and more sends completed.
-        data = (root / "docs/results/lost-ack-s3.csv").read_text()
+        data = (results / "lost-ack-s3.csv").read_text()
         result = evaluate(data)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("publish receipts", result.stderr)
@@ -345,7 +346,7 @@ class ReportTests(unittest.TestCase):
 
     def test_candidate_preflight(self):
         for board, profile in (("s3", "psram"), ("standard", "standard")):
-            latest = (root / f"docs/results/slots-{board}.csv").read_text()
+            latest = (results / f"slots-{board}.csv").read_text()
             actual = evaluate(latest, profile)
             self.assertEqual(actual.returncode, 0, actual.stderr)
             self.assertIn(
@@ -355,7 +356,7 @@ class ReportTests(unittest.TestCase):
                 ).stderr,
             )
             for name in ("reuse", "compact", "candidate"):
-                data = (root / f"docs/results/{name}-{board}.csv").read_text()
+                data = (results / f"{name}-{board}.csv").read_text()
                 result = evaluate(data, profile)
                 self.assertEqual(result.returncode, 0, result.stderr)
             missing = latest.replace("TEST,recovered,2,", "TEST,omitted,2,")
@@ -376,7 +377,7 @@ class ReportTests(unittest.TestCase):
             ("stall-s3", "psram"),
             ("fragmentation-standard", "standard"),
         ):
-            data = (root / f"docs/results/{name}.csv").read_text()
+            data = (results / f"{name}.csv").read_text()
             self.assertNotEqual(evaluate(data, profile).returncode, 0)
 
     def test_single_low_block(self):

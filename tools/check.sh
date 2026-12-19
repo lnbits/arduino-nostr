@@ -25,6 +25,7 @@ if [ "${COVERAGE:-OFF}" = ON ]; then
   }
   llvm llvm-profdata merge -sparse "$profiles"/*.profraw -o "$dir/coverage.profdata"
   llvm llvm-cov report "$dir/unit" -object "$dir/sim" -object "$dir/interop" -object "$dir/telemetry" \
+    -object "$dir/private_messages" \
     -instr-profile="$dir/coverage.profdata" -ignore-filename-regex='secp/|tests/|examples/|/usr/|/opt/|Xcode' \
     > "$dir/coverage.txt"
   cat "$dir/coverage.txt"

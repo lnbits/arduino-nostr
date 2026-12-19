@@ -1,13 +1,8 @@
 const sections = [
   [
-    "Arduino Nostr v2",
+    "Arduino Nostr for ESP32",
     "Get started",
-    "index.html#arduino-nostr-v2"
-  ],
-  [
-    "What's new in v2",
-    "Get started",
-    "index.html#whats-new-in-v2"
+    "index.html#arduino-nostr-for-esp32"
   ],
   [
     "Read a public note",
@@ -15,49 +10,34 @@ const sections = [
     "index.html#read-a-public-note"
   ],
   [
-    "Choose the memory profile",
+    "Arduino IDE",
     "Get started",
-    "index.html#choose-the-memory-profile"
+    "index.html#arduino-ide"
   ],
   [
-    "Examples",
+    "PlatformIO",
     "Get started",
-    "index.html#examples"
+    "index.html#platformio"
+  ],
+  [
+    "Check the output",
+    "Get started",
+    "index.html#check-the-output"
+  ],
+  [
+    "Choose an example",
+    "Get started",
+    "index.html#choose-an-example"
+  ],
+  [
+    "Choose a memory profile",
+    "Get started",
+    "index.html#choose-a-memory-profile"
   ],
   [
     "Troubleshooting",
     "Get started",
     "index.html#troubleshooting"
-  ],
-  [
-    "Development",
-    "Get started",
-    "index.html#development"
-  ],
-  [
-    "Project ideas",
-    "Project ideas",
-    "projects.html#project-ideas"
-  ],
-  [
-    "Monitor two relays",
-    "Project ideas",
-    "projects.html#monitor-two-relays"
-  ],
-  [
-    "Build a desk display",
-    "Project ideas",
-    "projects.html#build-a-desk-display"
-  ],
-  [
-    "Send telemetry between ESP32s",
-    "Project ideas",
-    "projects.html#send-telemetry-between-esp32s"
-  ],
-  [
-    "Leave the sensor running",
-    "Project ideas",
-    "projects.html#leave-the-sensor-running"
   ],
   [
     "Example sketches",
@@ -68,6 +48,21 @@ const sections = [
     "Run a sketch",
     "Example sketches",
     "examples.html#run-a-sketch"
+  ],
+  [
+    "Arduino IDE",
+    "Example sketches",
+    "examples.html#arduino-ide"
+  ],
+  [
+    "PlatformIO",
+    "Example sketches",
+    "examples.html#platformio"
+  ],
+  [
+    "Keys and relay responses",
+    "Example sketches",
+    "examples.html#keys-and-relay-responses"
   ],
   [
     "ReadNote",
@@ -115,9 +110,39 @@ const sections = [
     "examples.html#legacynip04"
   ],
   [
+    "Project guides",
+    "Project guides",
+    "projects.html#project-guides"
+  ],
+  [
+    "Monitor two relays",
+    "Project guides",
+    "projects.html#monitor-two-relays"
+  ],
+  [
+    "Build a desk display",
+    "Project guides",
+    "projects.html#build-a-desk-display"
+  ],
+  [
+    "Send telemetry between ESP32s",
+    "Project guides",
+    "projects.html#send-telemetry-between-esp32s"
+  ],
+  [
+    "Leave the sensor running",
+    "Project guides",
+    "projects.html#leave-the-sensor-running"
+  ],
+  [
     "Moving from 0.2.x to v2",
     "Upgrade from 0.2",
     "migration.html#moving-from-02x-to-v2"
+  ],
+  [
+    "Update your sketch",
+    "Upgrade from 0.2",
+    "migration.html#update-your-sketch"
   ],
   [
     "Migrate the original sketches",
@@ -130,9 +155,9 @@ const sections = [
     "migration.html#private-messaging"
   ],
   [
-    "Before replacing a deployed build",
+    "Check the upgrade on your board",
     "Upgrade from 0.2",
-    "migration.html#before-replacing-a-deployed-build"
+    "migration.html#check-the-upgrade-on-your-board"
   ],
   [
     "Arduino Nostr API",
@@ -155,6 +180,11 @@ const sections = [
     "api.html#relay-pool-and-wire-limits"
   ],
   [
+    "Message size and memory",
+    "API reference",
+    "api.html#message-size-and-memory"
+  ],
+  [
     "Subscriptions",
     "API reference",
     "api.html#subscriptions"
@@ -163,6 +193,26 @@ const sections = [
     "Publishing",
     "API reference",
     "api.html#publishing"
+  ],
+  [
+    "Outcome 0 \u00b7 Accepted",
+    "API reference",
+    "api.html#outcome-0"
+  ],
+  [
+    "Outcome 1 \u00b7 Rejected",
+    "API reference",
+    "api.html#outcome-1"
+  ],
+  [
+    "Outcome 2 \u00b7 NotSent",
+    "API reference",
+    "api.html#outcome-2"
+  ],
+  [
+    "Outcome 3 \u00b7 DeliveryUnknown",
+    "API reference",
+    "api.html#outcome-3"
   ],
   [
     "Encryption and authentication",
@@ -180,209 +230,109 @@ const sections = [
     "api.html#diagnostics"
   ],
   [
-    "Testing and release checks",
-    "Testing",
-    "testing.html#testing-and-release-checks"
+    "Error code 0 \u00b7 Configuration",
+    "API reference",
+    "api.html#error-code-0"
   ],
   [
-    "Desktop",
-    "Testing",
-    "testing.html#desktop"
+    "Error code 1 \u00b7 Allocation",
+    "API reference",
+    "api.html#error-code-1"
   ],
   [
-    "Try telemetry without boards",
-    "Testing",
-    "testing.html#try-telemetry-without-boards"
+    "Error code 2 \u00b7 Oversize",
+    "API reference",
+    "api.html#error-code-2"
   ],
   [
-    "Simulate a short internet outage",
-    "Testing",
-    "testing.html#simulate-a-short-internet-outage"
+    "Error code 3 \u00b7 PoolFull",
+    "API reference",
+    "api.html#error-code-3"
   ],
   [
-    "Replay and memory",
-    "Testing",
-    "testing.html#replay-and-memory"
+    "Error code 4 \u00b7 Timeout",
+    "API reference",
+    "api.html#error-code-4"
   ],
   [
-    "Compile and package",
-    "Testing",
-    "testing.html#compile-and-package"
+    "Error code 5 \u00b7 Protocol",
+    "API reference",
+    "api.html#error-code-5"
   ],
   [
-    "Controlled board lab",
-    "Testing",
-    "testing.html#controlled-board-lab"
+    "Error code 6 \u00b7 InvalidEvent",
+    "API reference",
+    "api.html#error-code-6"
   ],
   [
-    "Check a missing sender acknowledgement on hardware",
-    "Testing",
-    "testing.html#check-a-missing-sender-acknowledgement-on-hardware"
+    "Error code 7 \u00b7 Disconnected",
+    "API reference",
+    "api.html#error-code-7"
   ],
   [
-    "Compare with 0.2.0",
-    "Testing",
-    "testing.html#compare-with-020"
+    "Error code 8 \u00b7 Gap",
+    "API reference",
+    "api.html#error-code-8"
   ],
   [
-    "Final continuous qualification",
-    "Testing",
-    "testing.html#final-continuous-qualification"
+    "Error code 9 \u00b7 AuthRequired",
+    "API reference",
+    "api.html#error-code-9"
   ],
   [
-    "Export memory trends",
-    "Testing",
-    "testing.html#export-memory-trends"
+    "Error code 10 \u00b7 AuthDenied",
+    "API reference",
+    "api.html#error-code-10"
   ],
   [
-    "Display the results offline",
-    "Testing",
-    "testing.html#display-the-results-offline"
+    "Error code 11 \u00b7 InboxUnavailable",
+    "API reference",
+    "api.html#error-code-11"
   ],
   [
-    "Reading the original six-hour checkpoint",
-    "Testing",
-    "testing.html#reading-the-original-six-hour-checkpoint"
+    "Error code 12 \u00b7 Busy",
+    "API reference",
+    "api.html#error-code-12"
   ],
   [
-    "V2 development measurements",
-    "Hardware results",
-    "results.html#v2-development-measurements"
+    "Error code 13 \u00b7 Crypto",
+    "API reference",
+    "api.html#error-code-13"
   ],
   [
-    "Six-hour hardware results",
-    "Hardware results",
-    "results.html#six-hour-hardware-results"
+    "Error code 14 \u00b7 Closed",
+    "API reference",
+    "api.html#error-code-14"
   ],
   [
-    "Memory during the run",
-    "Hardware results",
-    "results.html#memory-during-the-run"
+    "Error code 15 \u00b7 Notice",
+    "API reference",
+    "api.html#error-code-15"
   ],
   [
-    "Timing and build identification",
-    "Hardware results",
-    "results.html#timing-and-build-identification"
+    "Memory counters",
+    "API reference",
+    "api.html#memory-counters"
   ],
   [
-    "Other checks",
-    "Hardware results",
-    "results.html#other-checks"
+    "Boards and libraries",
+    "Boards and libraries",
+    "dependencies.html#boards-and-libraries"
   ],
   [
-    "S3 relay disconnects",
-    "Hardware results",
-    "results.html#s3-relay-disconnects"
+    "ESP32 setup",
+    "Boards and libraries",
+    "dependencies.html#esp32-setup"
   ],
   [
-    "Follow-up on the LilyGo",
-    "Hardware results",
-    "results.html#follow-up-on-the-lilygo"
+    "LilyGo display",
+    "Boards and libraries",
+    "dependencies.html#lilygo-display"
   ],
   [
-    "Current candidate preflight",
-    "Hardware results",
-    "results.html#current-candidate-preflight"
-  ],
-  [
-    "First preflight with reusable TLS buffers",
-    "Hardware results",
-    "results.html#first-preflight-with-reusable-tls-buffers"
-  ],
-  [
-    "Earlier preflight with compact encoding",
-    "Hardware results",
-    "results.html#earlier-preflight-with-compact-encoding"
-  ],
-  [
-    "Repeat-peer measurements",
-    "Hardware results",
-    "results.html#repeat-peer-measurements"
-  ],
-  [
-    "Earlier preflight after the reconnect fix",
-    "Hardware results",
-    "results.html#earlier-preflight-after-the-reconnect-fix"
-  ],
-  [
-    "Initial short trials on both boards",
-    "Hardware results",
-    "results.html#initial-short-trials-on-both-boards"
-  ],
-  [
-    "Timed recovery check",
-    "Hardware results",
-    "results.html#timed-recovery-check"
-  ],
-  [
-    "Interrupted qualification attempt",
-    "Hardware results",
-    "results.html#interrupted-qualification-attempt"
-  ],
-  [
-    "Recovery delay after repeated inbox switches",
-    "Hardware results",
-    "results.html#recovery-delay-after-repeated-inbox-switches"
-  ],
-  [
-    "Delayed public acknowledgement",
-    "Hardware results",
-    "results.html#delayed-public-acknowledgement"
-  ],
-  [
-    "Network timing and simultaneous traffic",
-    "Hardware results",
-    "results.html#network-timing-and-simultaneous-traffic"
-  ],
-  [
-    "Standard-board private message sizing",
-    "Hardware results",
-    "results.html#standard-board-private-message-sizing"
-  ],
-  [
-    "S3 timeout during continuous traffic",
-    "Hardware results",
-    "results.html#s3-timeout-during-continuous-traffic"
-  ],
-  [
-    "Fragmentation on the standard ESP32",
-    "Hardware results",
-    "results.html#fragmentation-on-the-standard-esp32"
-  ],
-  [
-    "Wireless interruption and repeated sizing check",
-    "Hardware results",
-    "results.html#wireless-interruption-and-repeated-sizing-check"
-  ],
-  [
-    "Earlier development trials",
-    "Hardware results",
-    "results.html#earlier-development-trials"
-  ],
-  [
-    "Desktop simulation",
-    "Hardware results",
-    "results.html#desktop-simulation"
-  ],
-  [
-    "Native coverage by source",
-    "Hardware results",
-    "results.html#native-coverage-by-source"
-  ],
-  [
-    "Review regressions",
-    "Hardware results",
-    "results.html#review-regressions"
-  ],
-  [
-    "Dependencies and source origin",
-    "Dependencies",
-    "dependencies.html#dependencies-and-source-origin"
-  ],
-  [
-    "Reference signer performance changes",
-    "Dependencies",
-    "dependencies.html#reference-signer-performance-changes"
+    "Licenses and credits",
+    "Boards and libraries",
+    "dependencies.html#licenses-and-credits"
   ],
   [
     "reset()",

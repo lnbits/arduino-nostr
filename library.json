@@ -8,15 +8,18 @@
   ],
   "description": "Verified Nostr events, secure WebSocket relay pools and private messaging for Arduino ESP32.",
   "export": {
-    "exclude": [
-      ".local",
-      ".pio",
-      "build*",
-      "tests",
-      "gh-pages",
-      "tools",
-      "bin",
-      ".github"
+    "include": [
+      "LICENSE",
+      "README.md",
+      "library.json",
+      "library.properties",
+      "src",
+      "examples/*/*.ino",
+      "docs/dependencies.md",
+      "docs/examples.md",
+      "docs/index.md",
+      "docs/migration.md",
+      "docs/projects.md"
     ]
   },
   "frameworks": "arduino",
@@ -28,6 +31,6 @@
     "type": "git",
     "url": "https://github.com/lnbits/arduino-nostr"
   },
-  "version": "2.0.0-beta.1",
+  "version": "2.0.0",
   "headers": "Nostr.h"
 }

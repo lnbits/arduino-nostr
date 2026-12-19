@@ -31,11 +31,8 @@ files.extend(
     if f.suffix in {".h", ".c", ".cpp", ".inc", ".md"}
 )
 files.extend(root.glob("examples/*/*.ino"))
-files.extend(root.glob("docs/*.md"))
-files.extend(root.glob("docs/results/*.md"))
-files.extend(root.glob("docs/results/*-s3*.csv"))
-files.extend(root.glob("docs/results/*-standard*.csv"))
-files.extend(root.glob("docs/results/soak-*.svg"))
+# Ship the same user guides in the Arduino and PlatformIO library packages.
+files.extend(root / p for p in meta["export"]["include"] if p.startswith("docs/"))
 for f in files:
     relative = f.relative_to(root)
     if (

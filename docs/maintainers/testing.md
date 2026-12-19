@@ -19,6 +19,7 @@ The first run installs the pinned test-only Node dependencies. The tests need to
 | `qualification_report` | Reject truncated captures, duplicate runs, resets, gaps, wrong hardware, lost progress and falling memory. Check the live checkpoint observer and failed report labels. Uses recorded short runs and temporary synthetic data. |
 | `scripted_recovery` | Repeat a specified action order under a standard memory budget with no external RAM |
 | `local_wss` | Real TLS, wrong-host and unknown-root rejection, an independent nostr-tools peer, both private copies, repeated wraps, a second message with the same text, an uninterrupted primary, and bidirectional NIP-04 if enabled |
+| `private_message_recovery` | Run the PrivateMessages sketch over loopback WSS. Withhold a sender acknowledgement, omit each inbox in turn and reject a recipient copy. Verify that a new send succeeds and the relay receives no automatic retries or extra sends from pressing D while busy. |
 | `device_telemetry` | Two copies of the DeviceTelemetry sketch send and receive over loopback WSS. The relay checks filters, signatures and NIP-44 plaintext independently. Each sketch rejects other authors and recipients and suppresses duplicates. |
 | `telemetry_recovery` | Three forced connection losses after delivery and before acknowledgement. Both sketches must report uncertainty, reconnect, subscribe again and exchange two further readings without replaying lost confirmations. |
 | `telemetry_offline` | The test relay stops listening for eight seconds. Both telemetry clients must try to reconnect while it is down, restore their subscriptions and exchange fresh readings. |
@@ -29,7 +30,7 @@ For the additional TLS test, install Mbed TLS development headers and libraries,
 
 ### Try telemetry without boards
 
-After running `tools/check.sh`, use `ctest --test-dir build -R device_telemetry -V` to see both serial logs. The test compiles the [same sketch](../examples/DeviceTelemetry/DeviceTelemetry.ino) with stand-ins for Wi-Fi, Serial, uptime and heap readings. Each process gets a different test key and sends the same reading twice. A peer should display two readings, with two different event IDs acknowledged at the sender. Two `Nostr error 6` lines per device are expected here. The test relay deliberately sends a valid signature from the wrong author and a correctly signed event with the wrong recipient. Neither should appear as a reading.
+After running `tools/check.sh`, use `ctest --test-dir build -R device_telemetry -V` to see both serial logs. The test compiles the [same sketch](../../examples/DeviceTelemetry/DeviceTelemetry.ino) with stand-ins for Wi-Fi, Serial, uptime and heap readings. Each process gets a different test key and sends the same reading twice. A peer should display two readings, with two different event IDs acknowledged at the sender. Two `Nostr error 6` lines per device are expected here. The test relay deliberately sends a valid signature from the wrong author and a correctly signed event with the wrong recipient. Neither should appear as a reading.
 
 All telemetry tests start with simulated Wi-Fi unavailable. They check that a retry happens at 30 seconds and the sketch starts when Wi-Fi becomes available. A second simulated outage spans the 32-bit `millis()` rollover.
 
@@ -71,7 +72,7 @@ CI compiles sketches and runs sanitized tests with both legacy settings. The sch
 
 ## Compile and package
 
-Install the board and optional display library specified in the [README](../README.md). The build script copies the distributable library into a temporary project and compiles each example separately. A local GFX library can be supplied via `ARDUINO_GFX`. `PIO` can point to a PlatformIO executable outside PATH.
+Install the board and optional display library listed in [Boards and libraries](../dependencies.md). The build script copies the distributable library into a temporary project and compiles each example separately. A local GFX library can be supplied via `ARDUINO_GFX`. `PIO` can point to a PlatformIO executable outside PATH.
 
 ```sh
 python3 tools/examples.py arduino

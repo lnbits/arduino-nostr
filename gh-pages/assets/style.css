@@ -69,6 +69,7 @@ code {font: .89em/1.52 var(--mono);color:var(--green);padding:.12em .27em;border
 .primary {background:#087664;color:white;padding:10px 17px;border-radius:8px}
 .primary:hover {background:#045448;text-decoration:none}
 .profile {background:var(--surface);border:1px solid var(--line);border-radius:13px;margin:23px 0 24px;overflow:hidden}
+.profile:not([hidden]) + .table {display:none}
 .picker {width:max-content;background:var(--bg);border:1px solid var(--line);padding:3px;gap:0;border-radius:8px;margin:18px 22px 3px}
 .picker button {font-size:13px;font-weight:600;padding:3px 15px;border-radius:5px;color:var(--muted)}
 .picker button[aria-pressed=true] {color:var(--green);background:var(--wash)}
@@ -89,8 +90,13 @@ tr:last-child td {border:0}
 th {font-weight:620;color:var(--ink);background:var(--surface)}
 td:first-child {color:var(--ink);font-weight:520;min-width:140px;overflow-wrap:normal}
 td code {overflow-wrap:anywhere}
-.next-links {border-top:1px solid var(--line);padding-top:23px;margin-top:48px;justify-content:space-between;font-size:14px}
+.codes td:first-child,.codes th:first-child {min-width:0;width:1%;white-space:nowrap}
+.codes tr {scroll-margin-top:108px}
+.codes tr:target {background:var(--wash)}
+.next-links {border-top:1px solid var(--line);padding-top:23px;margin-top:48px;justify-content:space-between;font-size:14px;flex-wrap:wrap}
 .next-links a:only-child {margin-left:auto}
+footer {display:flex;gap:18px;margin-top:28px;font:13px var(--mono)}
+footer a {color:var(--muted)}
 .project-links {flex-wrap:wrap}
 .project-links a {padding:7px 12px;border-radius:6px;border:1px solid var(--line);font-size:13px}
 details {padding:15px 0 20px;border-bottom:1px solid var(--line)}
@@ -146,5 +152,12 @@ form label {display:flex}
   .project-links a {font-size:12px;padding:6px 9px}
   td,th {padding:9px 10px}
   td code {font-size:.84em;padding-inline:.15em}
+  .codes thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .codes tbody tr {display:grid;grid-template-columns:2.75rem 1fr;border-bottom:1px solid var(--line)}
+  .codes tbody tr:last-child {border:0}
+  .codes td {border:0;min-width:0;padding:12px 10px 2px}
+  .codes td:first-child {width:auto;font-weight:650}
+  .codes td:last-child {grid-column:2;padding:2px 12px 13px 10px}
+  .codes td code {font-size:13px}
   .bar {gap:5px;padding-inline:14px}
 }

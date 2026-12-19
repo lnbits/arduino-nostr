@@ -1,6 +1,10 @@
 # Moving from 0.2.x to v2
 
-Use a copy of the old sketch while migrating. V2 removes the 0.2.x classes. Start from a working v2 example and bring over your application logic.
+Keep a copy of your working sketch. V2 replaces the 0.2.x classes with `Nostr::Client`. Start with [ReadNote](https://lnbits.github.io/arduino-nostr/examples.md#readnote), then bring over your relay URLs, filters and callbacks.
+
+V2 includes its own WebSocket, JSON and signing code. Remove `links2004/WebSockets`, `ArduinoJson` and `uBitcoin` from your project dependencies if no other part of your sketch uses them. Move Wi-Fi credentials into a private copy and rotate any password or key you previously shared.
+
+## Update your sketch
 
 | Old code | V2 change |
 | --- | --- |
@@ -10,7 +14,7 @@ Use a copy of the old sketch while migrating. V2 removes the 0.2.x classes. Star
 | `NostrRequestOptions` and pointer/count fields | Use `kind`, `author`, `id`, `tag`, `tagValue`, `since`, `until` and `limit`. Subscription copies the constraints. Each filter supports one exact value per field. Split lists into subscriptions, accounting for independent duplicate histories. |
 | `setEventCallback` and `requestEvents` | `subscribe(filter, callback)` returns a handle. A callback receives a verified `const Nostr::Event &` and relay URL. Use `unsubscribe` to stop it. Kind numbers and protocol commands are separate. |
 | Raw callbacks and `performEventAction` | Use `event.content`, `event.pubkey`, `event.createdAt`, `event.kind` and `event.hasTag`. Copy anything you keep. The old unrestricted raw command dispatcher is removed. |
-| `loop`, `broadcastEvents` and the extra queue | Call `nostr.loop()` frequently. Remove user queues, blocking delays and manual reconnect calls. Keep callbacks short. |
+| `loop`, `broadcastEvents` and the extra queue | Call `nostr.loop()` frequently. Remove calls to the old queue processor and let the client handle relay reconnects. Your sketch still manages Wi-Fi. Keep callbacks short. |
 | `getNote`, `enqueueMessage` and `broadcastEvent` | Attach a `Nostr::Key` with `identity` then use `publishNote`. For custom events call `signEvent` and `publish`. One in-flight job shares a signed payload. Check the immediate boolean and handle each `onDelivery` result. |
 | `broadcastEventToRelay` | Pass the exact active URL to `publish` or `publishNote`. A backup cannot inherit another relay’s publish. |
 | `setMinRelaysAndTimeout` | Decide when to submit using `stats().connected`. Decide success from each relay receipt. Timeouts after a write can mean unknown delivery. |
@@ -20,7 +24,7 @@ Use a copy of the old sketch while migrating. V2 removes the 0.2.x classes. Star
 ## Migrate the original sketches
 
 * [Simple](https://lnbits.github.io/arduino-nostr/examples.md#simple) starts as a public reader. Give it a disposable key to enable deliberate publishing. Watch for an accepted result for each intended relay. Move previous kind 4 handling into the legacy example if needed.
-* [SubscribeRequest](https://lnbits.github.io/arduino-nostr/examples.md#subscriberequest) copies filters and restores them automatically. Choose a backup explicitly. Set `deduplicate = false` only if every relay copy matters. A zero `limit` means disconnection can lose messages. The old example contained apparent Wi-Fi credentials. Rotate any still-active password from that version.
+* [SubscribeRequest](https://lnbits.github.io/arduino-nostr/examples.md#subscriberequest) copies filters and restores them automatically. Choose a backup explicitly. Set `deduplicate = false` only if every relay copy matters. A zero `limit` means disconnection can lose messages.
 * [LilyGoTDisplay](https://lnbits.github.io/arduino-nostr/examples.md#lilygotdisplay) uses the 1.91 inch T-Display-S3 AMOLED Touch. Select **LilyGo T-Display-S3**, enable OPI PSRAM and USB CDC, and install GFX Library for Arduino 1.4.7. Tap to change pages. Copy the `onNote` logic into your original display driver for an LCD or a different panel.
 
 ## Private messaging
@@ -29,9 +33,8 @@ For NIP-17, publish a kind 10050 inbox list from a compatible Nostr client for e
 
 For an older device set `build_flags = -DNOSTR_ENABLE_NIP04` in PlatformIO. With Arduino CLI use `--build-property compiler.cpp.extra_flags=-DNOSTR_ENABLE_NIP04` when compiling the sketch and library. A `#define` in the sketch alone does not change the library build. Run [LegacyNip04](https://lnbits.github.io/arduino-nostr/examples.md#legacynip04). The boolean decrypt result distinguishes invalid input from valid empty plaintext.
 
-## Before replacing a deployed build
+## Check the upgrade on your board
 
-1. Run `tools/check.sh` and, for legacy use, `LEGACY=ON BUILD_DIR=build-legacy tools/check.sh`.
-2. Test the first public note, reconnect, targeted publish and cancellation with disposable accounts on controlled relays. Simulate loss of the acknowledgement after a write.
-3. Compare minimum internal RAM, largest block, stack margin and maximum message size under the real workload. Confirm that a skipped message never reaches a callback.
-4. Compare the board and dependencies against the [recorded measurements](https://lnbits.github.io/arduino-nostr/results.md). Keep the previous application and configuration available until the new build is qualified.
+1. Confirm that the expected author and note appear in Serial Monitor. If you publish, check the [result from each relay](https://lnbits.github.io/arduino-nostr/api.md#publishing).
+2. Reconnect Wi-Fi and check that new events arrive without a reset. If you need missed events, set a nonzero history limit and check for [gaps](https://lnbits.github.io/arduino-nostr/api.md#subscriptions).
+3. Try your largest message with all intended relays connected. Check for `Oversize` and `PoolFull` errors. Leave enough internal RAM for Wi-Fi and TLS even when using PSRAM.

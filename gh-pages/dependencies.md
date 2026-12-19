@@ -1,16 +1,29 @@
-# Dependencies and source origin
+# Boards and libraries
 
-* The project retains its [MIT license](https://github.com/lnbits/arduino-nostr/blob/main/LICENSE). The 0.2.0 baseline is commit `6ee395d`. Its raw AES, queue and relay code have been retired.
-* [Bitcoin Core libsecp256k1 v0.7.1](https://github.com/bitcoin-core/secp256k1/tree/v0.7.1) comes from the [reference signer](https://github.com/lnbits/nsec-remote-signer/tree/0ec8551/lib/secp256k1). See [COPYING](https://github.com/lnbits/arduino-nostr/blob/main/src/detail/secp/COPYING), [origin](https://github.com/lnbits/arduino-nostr/blob/main/src/detail/secp/ORIGIN.md) and [build options](https://github.com/lnbits/arduino-nostr/blob/main/src/detail/secp/config.h). The adapter enables ECDH, x-only keys and Schnorr. Keep upstream files separate from wrappers when updating.
-* The ChaCha20 implementation was adapted from [the signer’s NIP-44 module](https://github.com/lnbits/nsec-remote-signer/tree/0ec8551/lib/nostr/nip44). Its [license](https://github.com/lnbits/arduino-nostr/blob/main/src/detail/chacha/LICENSE.md) and [change note](https://github.com/lnbits/arduino-nostr/blob/main/src/detail/chacha/ORIGIN.md) accompany the code. The Nostr protocol, JSON, memory, scheduler and framing layers are implemented in this repository.
-* The ESP32 adapter uses [Mbed TLS](https://mbed-tls.readthedocs.io/projects/api/en/v2.28.6/api/file/ssl_8h/), the [ESP-IDF certificate bundle](https://docs.espressif.com/projects/esp-idf/en/v4.4.7/esp32/api-reference/protocols/esp_crt_bundle.html) or a supplied PEM, hardware randomness and ESP-IDF heap APIs supplied by Arduino-ESP32 2.0.17. The host adapter uses OpenSSL. The display test and LilyGo sketch use [Arduino_GFX](https://github.com/moononournation/Arduino_GFX) 1.4.7. The board pin map follows [LilyGo’s AMOLED documentation](https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series).
-* [nostr-tools](https://github.com/nbd-wtf/nostr-tools) and [ws](https://github.com/websockets/ws) are test-only dependencies. The source checkout pins them in `tests/relay/package-lock.json`. Firmware and public library packages exclude them.
-* Native tests include 35 valid and eight invalid conversation-key cases plus ten decryption fixtures from the [NIP-44 v2 vectors](https://github.com/paulmillr/nip44/blob/main/nip44.vectors.json), using the signer's copy at `0ec8551`. The original JSON digest is recorded in `tests/nip44_cases.h`.
+## ESP32 setup
 
-Protocol references include [NIP-01](https://github.com/nostr-protocol/nips/blob/master/01.md), [NIP-42](https://github.com/nostr-protocol/nips/blob/master/42.md), [NIP-44](https://github.com/nostr-protocol/nips/blob/master/44.md), [NIP-17](https://github.com/nostr-protocol/nips/blob/master/17.md), [NIP-59](https://github.com/nostr-protocol/nips/blob/master/59.md) and the [deprecated NIP-04](https://github.com/nostr-protocol/nips/blob/master/04.md).
+Use an ESP32 with Wi-Fi and the Arduino framework. [ReadNote](https://lnbits.github.io/arduino-nostr/examples.md#readnote) runs on a standard ESP32 without a display, PSRAM or signing key.
 
-## Reference signer performance changes
+| Tool | Configuration used by the examples |
+| --- | --- |
+| Arduino IDE | Install **esp32 by Espressif Systems 2.0.17** in Boards Manager, then select your board and port. |
+| PlatformIO | Use `platform = platformio/espressif32@6.12.0` and `framework = arduino`. The example projects include these settings. |
+| Serial Monitor | Set **115200 baud**. For native USB on the LilyGo S3, enable **USB CDC On Boot**. |
 
-The [signer cache](https://github.com/lnbits/nsec-remote-signer/blob/0ec8551/lib/nostr/crypto_cache.cpp) informed the five-minute expiry and least-recently-used eviction policy. V2 keeps a small cache per identity. It avoids the signer's global table of private-key objects. Each `Key` holds its own validated secret and public key. NIP-44 entries retain the extracted conversation key. Legacy AES entries are separate. The signing adapter reuses a preallocated, randomized secp256k1 context.
+The ESP32 Arduino core provides Wi-Fi, TLS and the default certificate store. The examples set the clock over the network before connecting to a relay. If the clock fails to sync, check that the network allows access to the time service.
 
-The parser works in the bounded receive buffer. The writer streams canonical data to the hash function. Encryption expands Base64 in place. The [measurements](https://lnbits.github.io/arduino-nostr/results.md) compare v2 with caching enabled and disabled on the same hardware.
+The Nostr library includes its WebSocket, JSON and signing code. You can run the examples without installing a separate WebSocket, JSON or Bitcoin library.
+
+## LilyGo display
+
+Only [LilyGoTDisplay](https://lnbits.github.io/arduino-nostr/projects.md#build-a-desk-display) needs **GFX Library for Arduino 1.4.7**. Install it in Library Manager when using Arduino IDE. The PlatformIO project includes the dependency.
+
+Use the **LilyGo T-Display-S3** board setting with **OPI PSRAM** enabled for the 1.91-inch AMOLED Touch. The sketch uses the RM67162 controller on the 536 × 240 panel. The LCD version needs a different driver and pin map.
+
+## Licenses and credits
+
+Arduino Nostr uses the [MIT license](https://github.com/lnbits/arduino-nostr/blob/main/LICENSE). The distribution includes these components and their license notices.
+
+* [Bitcoin Core libsecp256k1](https://github.com/bitcoin-core/secp256k1/tree/v0.7.1) provides signing, signature verification and shared secret derivation. See its [license](https://github.com/lnbits/arduino-nostr/blob/main/src/detail/secp/COPYING) and [source information](https://github.com/lnbits/arduino-nostr/blob/main/src/detail/secp/ORIGIN.md).
+* The ChaCha20 implementation comes from the [LNbits remote signer](https://github.com/lnbits/nsec-remote-signer/tree/0ec8551/lib/nostr/nip44). See its [license](https://github.com/lnbits/arduino-nostr/blob/main/src/detail/chacha/LICENSE.md) and [adaptation notes](https://github.com/lnbits/arduino-nostr/blob/main/src/detail/chacha/ORIGIN.md).
+* The display example uses [Arduino_GFX](https://github.com/moononournation/Arduino_GFX) and [LilyGo’s AMOLED pin assignments](https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series).

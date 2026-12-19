@@ -1,19 +1,17 @@
 # Arduino Nostr
 
-> ESP32 Arduino library 2.0.0-beta.1 with a portable C++ core. Verified Nostr events over secure WebSockets, relay pools and private messaging.
+> Arduino Nostr 2.0.0 for ESP32. Read public notes, publish events and exchange private messages.
 
 The v2 API replaces 0.2.x. Use Nostr::Client and call loop() frequently. Standard supports two active relays and an 8 KiB shared buffer. PSRAM supports three with 32 KiB each. Use disposable keys for experiments.
 
 ## Documentation
 
-- [Get started](https://lnbits.github.io/arduino-nostr/index.md) — Install the library, choose a memory profile and read a public note.
-- [Project ideas](https://lnbits.github.io/arduino-nostr/projects.md) — Build a relay monitor, an AMOLED desk display or a two-board telemetry link.
-- [Example sketches](https://lnbits.github.io/arduino-nostr/examples.md) — Configure, compile and run all nine Arduino and PlatformIO projects.
+- [Get started](https://lnbits.github.io/arduino-nostr/index.md) — Install Arduino Nostr on an ESP32 and read a public note without a key.
+- [Example sketches](https://lnbits.github.io/arduino-nostr/examples.md) — Download sketches and PlatformIO projects, set credentials and interpret Serial Monitor output.
+- [Project guides](https://lnbits.github.io/arduino-nostr/projects.md) — Build a relay monitor, an AMOLED desk display or a two-board telemetry link.
 - [Upgrade from 0.2](https://lnbits.github.io/arduino-nostr/migration.md) — Replace the old event manager, filters, queues and callbacks.
 - [API reference](https://lnbits.github.io/arduino-nostr/api.md) — Client lifecycle, memory budgets, subscriptions, delivery, encryption and diagnostics.
-- [Testing](https://lnbits.github.io/arduino-nostr/testing.md) — Run the desktop simulator, native tests and controlled hardware qualification.
-- [Hardware results](https://lnbits.github.io/arduino-nostr/results.md) — Review recorded measurements, failed trials and current qualification status.
-- [Dependencies](https://lnbits.github.io/arduino-nostr/dependencies.md) — Check cryptography sources, licenses, toolchains and protocols.
+- [Boards and libraries](https://lnbits.github.io/arduino-nostr/dependencies.md) — Choose board settings, install the optional display library and find licenses.
 
 ## Optional
 

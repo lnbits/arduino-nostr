@@ -58,21 +58,24 @@ def build():
         for ino in sorted((root / "examples").glob("*/*.ino")):
             name = ino.stem
             code = source.read(f"Nostr/examples/{name}/{name}.ino")
+            keys = (
+                "Use a disposable private key for `testSecretHex`."
+                if b"testSecretHex" in code
+                else "This sketch needs no private key."
+            )
             contents = {
                 **library,
                 "platformio.ini": config(name),
                 "src/main.cpp": b"#include <Arduino.h>\n" + code,
                 "README.md": f"""# {name}
 
-Open this folder in PlatformIO. Edit the settings at the top of `src/main.cpp`.
-Use disposable keys for signing. Keep your configured copy private.
-The library is bundled under `lib/Nostr` at version {version}.
+Open this folder in PlatformIO. It includes Nostr {version} in `lib/Nostr`.
 
-Build with `pio run`. Select the target in `platformio.ini` or pass its
-environment with `-e`. Check your port with `pio device list` before uploading.
-Open the serial monitor at 115200 baud.
+1. Set `ssid` and `password` in `src/main.cpp`. {keys} Keep your configured copy private.
+2. Check the [settings for {name}](https://lnbits.github.io/arduino-nostr/examples.html#{name.lower()}) and select your board in `platformio.ini`.
+3. Build with `pio run`. Find the board with `pio device list` and upload with `pio run -t upload --upload-port PORT`, replacing `PORT` with that port.
+4. Open Serial Monitor at 115200 baud.
 
-See the [example guide](https://lnbits.github.io/arduino-nostr/examples.html#{name.lower()}).
 """,
             }
             output = downloads / f"{name}-PlatformIO.zip"

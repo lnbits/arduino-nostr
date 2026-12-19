@@ -1,76 +1,69 @@
-# Arduino Nostr v2
+# Arduino Nostr for ESP32
 
-Read Nostr events, publish notes and exchange private messages from an ESP32 sketch over secure WebSockets. The same C++ core runs on a computer.
+Read public notes, publish updates and exchange private messages from an ESP32 using Arduino IDE or PlatformIO. Start with **ReadNote**. It needs Wi-Fi and internet access but no Nostr account or private key.
 
-**Development build.** The standard ESP32 passed the six-hour lab test. The three-relay ESP32-S3 run met the memory limits but failed the delivery and recovery checks. See [hardware measurements](docs/results/README.md#six-hour-hardware-results) before choosing a profile.
-
-## What's new in v2
-
-`Nostr::Client` replaces the 0.2.x relay manager and message queue. The [migration guide](docs/migration.md) maps the old API to the new one.
-
-* **ESP32 builds** no longer require `links2004/WebSockets`, `ArduinoJson` or `uBitcoin`. V2 handles WebSocket framing and JSON parsing directly, bundles Bitcoin Core’s [libsecp256k1](docs/dependencies.md) and uses Mbed TLS from the ESP32 core.
-* **Fragmented WebSocket messages** are reassembled before parsing. The default limit per complete message is 8 KiB on Standard and 32 KiB on PSRAM. If memory permits, use `Config::maxMessage` to [raise the limit to 256 KiB](docs/index.md#relay-pool-and-wire-limits).
-* **Event callbacks** receive a parsed `Nostr::Event` after the client verifies the event ID and Schnorr signature and checks your filter.
-* **Relay pools** restore subscriptions after a disconnect and can switch to a backup relay. When you publish, [`onDelivery`](docs/index.md#publishing) reports a separate result for each relay.
-* **Private messages** use [NIP-17 with NIP-44 encryption](docs/index.md#encryption-and-authentication). You can also [enable NIP-42 authentication](examples/RelayAuth/RelayAuth.ino) for individual relays.
+[Arduino and PlatformIO downloads](https://lnbits.github.io/arduino-nostr/)
 
 ## Read a public note
 
-You need an ESP32, Wi-Fi with Internet access and Arduino IDE. No signing key is required.
+A Nostr relay is a server that passes events between clients. The [ReadNote sketch](examples/ReadNote/ReadNote.ino) connects to one relay over a secure WebSocket, requests one recent note and listens for new ones.
 
-1. In Boards Manager install **esp32 by Espressif Systems 2.0.17**. Select your board and serial port.
-2. Install the library ZIP using **Sketch → Include Library → Add .ZIP Library**. For a source checkout, copy the folder containing `library.properties` and `src` into your sketchbook’s `libraries` directory. Remove older copies of Nostr and reopen the IDE.
-3. Open **File → Examples → Nostr → ReadNote**. Save a local copy and set `ssid` and `password` in that copy. Keep it private.
-4. Upload and open Serial Monitor at **115200 baud**. Allow time for Wi-Fi and clock synchronization. You should see a relay URL, eight characters of an author’s public key and a note preview. Public content comes from other people.
-5. Change `notes.limit` from `1` to `0` to request only live events. A quiet relay may take time to produce a result.
+### Arduino IDE
 
-The [complete sketch](examples/ReadNote/ReadNote.ino) calls `nostr.begin(relay)`, installs an error callback, subscribes with a `Nostr::Filter` and calls `nostr.loop()` every pass. A successful `begin` reserves local resources. Check `nostr.stats().connected` for open connections.
+1. Install **esp32 by Espressif Systems 2.0.17** in Boards Manager. Select your board and port.
+2. Choose **Sketch → Include Library → Add .ZIP Library** and select the Nostr library ZIP. If you downloaded the source instead, copy the folder containing `library.properties` and `src/` into your sketchbook’s `libraries/` directory as `Nostr`. Reopen the IDE.
+3. Open **File → Examples → Nostr → ReadNote**. Save a private copy, fill in `ssid` and `password`, then upload it.
 
-PlatformIO users can copy the library into `lib/Nostr`, select `platform = platformio/espressif32@6.12.0` and `framework = arduino`, and use a sketch as `src/main.ino`.
+### PlatformIO
 
-## Choose the memory profile
+1. Extract the **ReadNote** PlatformIO project and open the folder containing `platformio.ini`. The project includes the library.
+2. Set `ssid` and `password` in `src/main.cpp`. Choose `esp32dev` for a generic ESP32 or `lilygo-t-display-s3` for the LilyGo S3, then upload. See [PlatformIO commands and setup from source](docs/examples.md#platformio).
 
-| Setting | Active relays | Default complete message | Receive storage |
-| --- | ---: | ---: | --- |
-| Default `Nostr::Profile::Standard` | 2 | 8 KiB | One shared full-size buffer |
-| `Nostr::Profile::Psram` | 3 | 32 KiB | Three external buffers totalling 96 KiB |
+### Check the output
 
-The limit includes tags, signatures, envelopes and encryption overhead. Each connection can also receive short messages up to 512 bytes without taking a large buffer. If the pool is full, the library skips that message, reports the source and continues. A board with PSRAM still needs internal memory for TLS, Wi-Fi and the loop stack.
+Open Serial Monitor at **115200 baud**. After Wi-Fi and clock sync, each line shows the relay address, the first eight characters of the author’s public key and a preview of the note. A quiet relay may take a while to respond.
 
-`begin()` reserves the entire selected receive pool, even with a single relay. On the PSRAM profile this requests 98,307 external bytes including three string terminators. `stats().reservedRx` reports the 98,304 payload bytes. `end()` releases the pool. Choose Standard for a small sketch on either board, or lower `Config::maxMessage` before starting. See [allocation details](docs/index.md#relay-pool-and-wire-limits).
+To receive only new notes, change `notes.limit = 1` to `notes.limit = 0` and upload again. In your own sketch, keep calling `nostr.loop()` on every pass through `loop()` so the client can receive messages and reconnect.
 
-Enable external RAM in the board settings for the PSRAM profile. The tested T-Display-S3 AMOLED Touch has 8 MiB of OPI PSRAM and 16 MiB of flash. The examples use a 16 KiB Arduino loop stack. See the [API and limits](docs/index.md) before increasing buffers or adding work in callbacks.
+## Choose an example
 
-For repeated encrypted exchanges, each `Nostr::Key` caches two peer keys by default. The first successful exchange allocates 160 bytes of internal RAM on the tested ESP32 boards, plus allocator overhead. Signing or reading public notes alone uses no cache storage. Use `key.setPeerCacheSize(0)` to disable it. See [peer caching](docs/index.md#repeated-exchanges-with-a-peer) for expiry and cleanup.
-
-## Examples
-
-The [project guide](docs/projects.md) covers a relay monitor, a desk display and a pair of ESP32s exchanging encrypted readings. The [sketch guide](docs/examples.md) lists the settings, controls and expected output for each project.
-
-| Sketch | What to try |
+| What you want to do | Sketch |
 | --- | --- |
-| [ReadNote](examples/ReadNote/ReadNote.ino) | Read a public note, change the history limit and inspect connection errors. |
-| [Simple](examples/Simple/Simple.ino) | Read by default. With a disposable identity, type **P** in Serial Monitor to publish one public note. |
-| [SubscribeRequest](examples/SubscribeRequest/SubscribeRequest.ino) | Set two primaries, a backup and a catch-up limit. Watch duplicates and memory counters. |
-| [LilyGoTDisplay](examples/LilyGoTDisplay/LilyGoTDisplay.ino) | Install **GFX Library for Arduino 1.4.7**. On a 1.91 inch AMOLED Touch, tap to switch between Nostr statistics and memory, uptime and Wi-Fi signal in dBm. |
-| [RelayAuth](examples/RelayAuth/RelayAuth.ino) | Grant NIP-42 permission only to a relay and identity you have chosen. The default is off. |
-| [EncryptedEvent](examples/EncryptedEvent/EncryptedEvent.ino) | Use NIP-44 for a signed application event. Type **E** to publish. |
-| [DeviceTelemetry](examples/DeviceTelemetry/DeviceTelemetry.ino) | Pair two ESP32s and send encrypted Wi-Fi, uptime and free heap readings. Press **T** for one report. |
-| [PrivateMessages](examples/PrivateMessages/PrivateMessages.ino) | Set up an inbox and send a NIP-17 private text with **D**. |
-| [LegacyNip04](examples/LegacyNip04/LegacyNip04.ino) | Explicitly enable deprecated kind 4 support to talk to an older peer. |
+| Read a public note without a key | [ReadNote](examples/ReadNote/ReadNote.ino) |
+| Publish a note from Serial Monitor | [Simple](examples/Simple/Simple.ino) |
+| Monitor two relays and configure a backup | [SubscribeRequest](examples/SubscribeRequest/SubscribeRequest.ino) |
+| Display relay activity and Wi-Fi strength on an AMOLED touchscreen | [LilyGoTDisplay](examples/LilyGoTDisplay/LilyGoTDisplay.ino) |
+| Send encrypted readings between two boards | [DeviceTelemetry](examples/DeviceTelemetry/DeviceTelemetry.ino) |
+| Send and receive private text messages with NIP-17 | [PrivateMessages](examples/PrivateMessages/PrivateMessages.ino) |
+| Encrypt a custom event with NIP-44 | [EncryptedEvent](examples/EncryptedEvent/EncryptedEvent.ino) |
+| Authenticate to a chosen relay with NIP-42 | [RelayAuth](examples/RelayAuth/RelayAuth.ino) |
+| Talk to an older client that requires NIP-04 | [LegacyNip04](examples/LegacyNip04/LegacyNip04.ino) |
 
-Signing examples accept a 64-character lowercase hexadecimal secret. Use disposable identities for experiments. Compiled sketches can expose embedded secrets. Keep real account keys out of examples and credentials out of version control.
+See the [example guide](docs/examples.md) for controls and expected output, or follow the [project guides](docs/projects.md) to build a relay monitor, desk display or sensor link.
+
+**Keep credentials private.** Use disposable keys for signing examples. Anyone with the sketch or firmware may be able to recover an embedded secret.
+
+## Choose a memory profile
+
+Start with **Standard**. Choose **PSRAM** if you need a third active relay or larger messages and your board has external RAM enabled.
+
+| Profile | Max active relays | Default message limit | Receive buffers |
+| --- | ---: | ---: | --- |
+| Standard | 2 | 8 KiB | One shared buffer |
+| PSRAM | 3 | 32 KiB | Three external buffers, 96 KiB total |
+
+`nostr.begin(relay)` uses Standard, even on a board with PSRAM. To switch, declare `Nostr::Config config(Nostr::Profile::Psram);` before the call and use `nostr.begin(relay, config)`.
+
+The client reserves the full receive pool at startup, even for one relay. The limit covers the whole message, including tags, signatures and encryption. Fragmented messages are reassembled automatically. If a message is too large or all suitable buffers are busy, the client skips that message and reports an error. See [buffer sizes and limits](docs/index.md#relay-pool-and-wire-limits).
 
 ## Troubleshooting
 
-| Observation | Next check |
+| What you see | What to check |
 | --- | --- |
-| Missing `Nostr.h` or an old class name | Check the installation folder and remove duplicate versions. Use `Nostr::Client` alongside Arduino's `Client`. |
-| Clock sync failed | Check access to the time service. Certificate checks require an accurate clock. |
-| No events | Inspect the URL, connection count, history limit, author and relay authentication policy. |
-| Skipped messages | Inspect `oversize`, `exhausted`, `invalid`, `timeouts` and `gaps`. Reduce concurrency or use a supported PSRAM configuration. |
-| Black LilyGo screen | Check the model. This example drives the 536 × 240 AMOLED panel. The 320 × 170 LCD has different wiring. |
+| Missing `Nostr.h` or an old class name | Check for duplicate library installations. For an older sketch, follow the [v2 migration guide](docs/migration.md). |
+| Wi-Fi or clock sync failed | Check the network name, password and internet access, then reset the board. The clock must be set before the secure connection opens. |
+| No notes appear | Try a relay that allows public reads. Check the history limit and any author filter. `nostr.stats().connected` gives the number of open connections. |
+| A relay error number | Look up the code in [Diagnostics](docs/index.md#diagnostics). |
+| Blank LilyGo screen | Check the [display model and board settings](docs/dependencies.md#lilygo-display). |
 
-## Development
-
-Run **`tools/check.sh`** for native tests, the relay simulator and an independent local WSS exchange. No ESP32 is needed. See [testing and release checks](docs/testing.md), [the API reference](docs/index.md) and [source licenses](docs/dependencies.md).
+See the [API reference](docs/index.md), [upgrade guide for v2](docs/migration.md) and [boards, libraries and licenses](docs/dependencies.md).

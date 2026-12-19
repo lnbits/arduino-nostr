@@ -1,5 +1,5 @@
 #pragma once
-// Host stand-ins for the Arduino peripherals used by DeviceTelemetry. The actual
+// Host stand-ins for the Arduino peripherals used by the example sketches. The actual
 // sketch, desktop TLS transport, event handling and cryptography run unchanged.
 #include <chrono>
 #include <cstdio>

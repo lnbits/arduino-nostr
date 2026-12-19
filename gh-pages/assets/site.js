@@ -18,6 +18,8 @@ byId('theme').onclick = () => {
   try { localStorage.setItem('nostr-theme', root.dataset.theme); } catch {}
 };
 
+const profilePicker = document.querySelector('.profile');
+if (profilePicker) profilePicker.hidden = false;
 for (const button of all('[data-profile]')) {
   button.onclick = () => {
     const profile = button.dataset.profile;

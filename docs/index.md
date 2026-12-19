@@ -1,12 +1,16 @@
 # Arduino Nostr API
 
-[Start with a sketch](../README.md) · [Public header](../src/Nostr.h) · [Migration](migration.md) · [Testing](testing.md)
+[Start with a sketch](../README.md) · [Public header](../src/Nostr.h) · [Migration](migration.md) · [Boards and libraries](dependencies.md)
 
 ## Client lifecycle
 
-Declare a long-lived `Nostr::Client`. Connect to Wi-Fi, set the clock and call `begin` once. It returns false for a bad configuration, missing PSRAM or unavailable receive storage. Register callbacks after a successful start. Call `loop()` frequently from the same task. Keep delays, network calls and slow display updates out of event handlers.
+Use one long-lived `Nostr::Client`. Your sketch manages Wi-Fi and sets the clock. The client manages relay connections, subscriptions and reconnects.
 
-`loop()` rotates through active connections. Each visit can read at most four 1,024-byte chunks and advance one partial write. DNS resolution, TLS computation and event verification can still take time. Avoid assuming a fixed loop deadline. `cancel()` settles outstanding publishes and restores an inbox slot. `end()` closes sockets and discards local state. Call both from outside callbacks.
+1. In `setup()`, call `nostr.begin(relay)` after the clock is set. A false result means the configuration or memory allocation failed. A true result means the client is ready to start connecting.
+2. Register `onError` and any delivery callbacks. Subscribe to the events you want.
+3. Call `nostr.loop()` frequently from the same task. Check `nostr.stats().connected` for the number of open relay connections. Keep callbacks short so network traffic can progress.
+
+See [ReadNote](../examples/ReadNote/ReadNote.ino) for a complete sketch. To stop sending, call `nostr.cancel()`. To close all connections and release the client, call `nostr.end()`. Use both outside callbacks.
 
 ### Lifetimes
 
@@ -25,13 +29,28 @@ Use a `RelayPool` when monitoring several relays. Check the boolean from every `
 
 The pool accepts up to three distinct primaries and three distinct backups. The client checks the selected profile before opening any sockets. Standbys are inactive until failure. A replacement restores that slot's subscriptions and starts with fresh framing and authentication state. Other relays keep their subscriptions. An active backup stays until failure or a new configuration.
 
-`Config::maxMessage` counts UTF-8 bytes of the complete Nostr message, excluding WebSocket headers. Its configurable range is 512 to 262,144. Only the default sizes are targets for board qualification. `timeoutMs` defaults to 15,000 and accepts 1,000 through 120,000. Handshake, partial receive, write, history and confirmation deadlines are checked per connection. Time spent in blocked sketch code still counts.
+### Message size and memory
 
-Standard allocates two relay slots. PSRAM allocates two slots for a single primary or three slots for two or three primaries. A spare can handle a temporary inbox. The standard pool reserves one full buffer. PSRAM reserves three. Both have small per-slot storage so control traffic and short messages can proceed. The receiver checks the announced frame length and accumulated length before copying. It drains an oversized or unfunded message to the final frame, reports one drop and keeps processing other connections. Invalid WebSocket framing or a stalled partial message can reconnect the affected relay.
+`Config::maxMessage` limits the entire Nostr message in UTF-8 bytes, including the envelope, tags and signature. WebSocket headers are excluded. The default is 8 KiB on Standard and 32 KiB on PSRAM. The allowed range is 512 to 262,144 bytes, subject to available memory.
 
-Reservations happen once at `begin()`. Each buffer needs the configured maximum plus one terminator. For example, choosing the PSRAM profile with `maxMessage = 16384` explicitly requests 49,155 bytes of external RAM, even with one primary. Default PSRAM requests 98,307 bytes. A failed reservation releases the partial pool and returns false. Standard uses the default heap and requests 8,193 bytes at its default size. Allocator overhead, the 512-byte short buffers, client state, temporary payloads and the TLS stack are additional. A board's total free PSRAM is also affected by the display and framework. Reserved buffers are reused and released at `end()`.
+To reduce PSRAM use, for example, set the limit to 16 KiB before calling `begin`. In [ReadNote](../examples/ReadNote/ReadNote.ino) replace the existing `begin` check with this block.
 
-On ESP32, Mbed TLS allocates record buffers when a slot first connects. A monitoring slot keeps those buffers across disconnects, including backup and inbox switches. Each new connection starts a new TLS handshake with its own hostname. Set the clock before connecting. A temporary inbox in an otherwise unused slot releases its buffers after the send. `end()` releases all slots and the client's trust configuration. Expect some internal RAM to remain allocated while reconnecting. Check the largest free block as well as the total free heap.
+```cpp
+Nostr::Config config(Nostr::Profile::Psram);
+config.maxMessage = 16384;
+if (!nostr.begin(relay, config)) {
+  Serial.println("Check the relay URL, PSRAM setting and free memory.");
+  return;
+}
+```
+
+* **Standard** shares one full-size buffer across up to two active relays. At the default size it reserves 8,193 bytes on the heap.
+* **PSRAM** reserves three full-size buffers in external RAM even when you connect to only one relay. They use 98,307 bytes at the default size, or 49,155 bytes with the setting above. Each buffer includes a one-byte terminator. Enable PSRAM in the board settings first.
+* **Both profiles** can receive short messages up to 512 bytes per connection while the large buffers are busy. The client assembles fragmented messages automatically. If a message exceeds the limit or no suitable buffer is available, it skips that message and calls `onError` with `Oversize` or `PoolFull`.
+
+The pool stays reserved until `end()`. Allow additional internal RAM for Wi-Fi, TLS, the Arduino loop stack and your own sketch. TLS buffers for monitoring connections remain allocated across reconnects. Check the largest free block as well as total free memory if a connection fails under load.
+
+`config.timeoutMs` defaults to 15,000 and accepts 1,000 through 120,000 milliseconds. Time spent in a blocking call in your sketch counts toward connection, read, write and relay response deadlines.
 
 ## Subscriptions
 
@@ -41,8 +60,8 @@ Each `Filter` selects one numeric kind from 0 through 65535. Optional constraint
 
 * The initial `limit` is 10 per relay. Zero means live only.
 * A subscription remembers its last 16 verified event IDs across the pool. Set `deduplicate = false` to receive every verified copy. Replays can reappear after eviction or restart.
-* Recovery keeps a timestamp per subscription and relay slot, ignores future timestamps for cursor advancement and overlaps two seconds. A replacement inherits the failed slot's gap. A DM subscription overlaps two days because gift-wrap timestamps are randomized.
-* `recoveryLimit` overrides the original history limit only on recovery. With `limit = 1` and `recoveryLimit = 3` a reconnect requests up to three events. Live-only stays live-only. The catch-up phase also caps local processing at 128 events or eight message budgets.
+* On reconnect, the client requests recent history from the last known event time, including a two-second overlap. It ignores future timestamps when choosing the starting point. A backup relay receives the same catch-up request. Private messages use a two-day overlap because their outer timestamps are randomized.
+* Set `recoveryLimit` to request more or fewer events after a disconnect. With `limit = 1` and `recoveryLimit = 3` the first connection requests one event and a reconnect requests up to three. A subscription with `limit = 0` stays live-only. Catch-up stops after at most 128 events or eight times `maxMessage` bytes.
 * Recovery is best effort. A relay can have missing history. A limit, a lost message or a timeout can leave a gap. A live-only feed can lose events during an inbox switch.
 
 The decoder accepts the seven standard signed event fields, up to 64 nonempty tag arrays and 256 total tag fields plus terminators. It rejects duplicate or unknown event members, invalid UTF-8, embedded NUL, trailing data and out-of-range numbers. Tags are null-terminated arrays of null-terminated fields. See [EncryptedEvent](../examples/EncryptedEvent/EncryptedEvent.ino).
@@ -51,16 +70,16 @@ The decoder accepts the seven standard signed event fields, up to 64 nonempty ta
 
 Use `publishNote` after attaching an identity, or `signEvent` and `publish` for an application-defined kind. Reserve ten bytes for the publish envelope. A non-null URL targets only that active relay. A false return means the job was not queued. Check for a valid identity and clock, an unoccupied job, an active target, a valid signature and enough space.
 
-Validation uses the outgoing frame as temporary parsing space, then restores the original signed JSON. One immutable message is shared across destinations. The default is zero retries. An explicit budget of one to three retries applies to uncertain delivery only. All attempts use the same event ID. The application receives the final result for each destination. After the last write, only outstanding retry budgets retain the signed body. Check `pendingResults` for outstanding relay receipts even when `liveTx` has fallen to zero. A relay's optional [NIP-01](https://github.com/nostr-protocol/nips/blob/master/01.md) string parameter is accepted on OK and CLOSED. The result callback receives the reason string. A rejection never triggers an automatic resend.
+Register `nostr.onDelivery(onResult)` to get the final result for each destination. A successful call to `publishNote` or `publish` queues the event. Wait for the relay response to learn whether it was accepted. The [Simple sketch](../examples/Simple/Simple.ino) prints the outcome number.
 
-| Result | Meaning |
-| --- | --- |
-| `Accepted` | The relay returned a positive OK, possibly for a duplicate. |
-| `Rejected` | The relay returned a negative OK and a reason. |
-| `NotSent` | No attempt started. |
-| `DeliveryUnknown` | A write could have started and confirmation was lost. |
+| Outcome | `Nostr::Delivery` | Meaning |
+| ---: | --- | --- |
+| 0 | `Accepted` | The relay accepted the event, possibly as a duplicate. |
+| 1 | `Rejected` | The relay refused the event. Check the reason supplied to the callback. |
+| 2 | `NotSent` | No write started. Check connectivity and the target relay. |
+| 3 | `DeliveryUnknown` | The relay may have received the event. Its acknowledgement did not arrive. |
 
-A relay's acceptance does not confirm that a recipient read a message. Control replies do not invoke event callbacks.
+The default retry count is zero. For `publish` and `publishNote`, a budget of one to three retries applies only to uncertain deliveries. Each retry uses the same event ID. A rejection ends the attempt for that relay. Check `stats().pendingResults` for outstanding receipts. A relay’s acceptance does not confirm that a recipient read a message.
 
 ## Encryption and authentication
 
@@ -70,7 +89,9 @@ A relay's acceptance does not confirm that a recipient read a message. Control r
 
 [NIP-17](https://github.com/nostr-protocol/nips/blob/master/17.md) text messages use a kind 14 unsigned rumor, kind 13 signed seal and kind 1059 [gift wrap](https://github.com/nostr-protocol/nips/blob/master/59.md). `listenDirect` checks the outer signature and recipient, validates the seal, compares its signer to the rumor author and checks the rumor ID. Deduplication uses the inner ID. The callback gets the inner timestamp.
 
-`sendDirectMessage` asks monitored relays for the recipient and sender's signed kind 10050 lists. This version chooses the first usable WSS URL in each selected list. It first reuses an active URL, then a free slot, then a temporary pause of a nonbusy relay. It restores monitoring after the attempt. Without a recipient inbox the send fails. Sender-copy failure is separate. A discovered address never authorizes authentication. The initial implementation handles one-to-one text. It does not publish inbox lists, transfer files or provide group chat.
+`sendDirectMessage` asks monitored relays for the recipient and sender's signed kind 10050 lists. This version chooses the first usable WSS URL in each selected list. It first reuses an active URL, then a free slot, then a temporary pause of a nonbusy relay. It restores monitoring after the attempt. Without a recipient inbox the send fails. Sender-copy failure is separate. A discovered address never authorizes authentication. This version supports one-to-one text. Publish the inbox lists in a compatible Nostr client first.
+
+For a sequence of sends, follow [PrivateMessages](../examples/PrivateMessages/PrivateMessages.ino). Mark the send active only when `sendDirectMessage` returns true. Keep calling `loop()` during discovery and between copies, when `pendingResults` can be zero. A `Copy::Recipient` result with an empty relay URL ends the attempt because the client found no recipient inbox. Otherwise wait for `Copy::Sender` even if the recipient's relay rejected its copy. Any sender result ends the attempt, including `DeliveryUnknown`. Track each copy's success separately. If your sketch calls `cancel()` or `end()`, clear its active flag too.
 
 The deprecated NIP-04 module requires an explicit build flag. It never serves as a fallback. See [migration](migration.md).
 
@@ -91,13 +112,27 @@ An attached client checks expiry in `loop()`. Standalone crypto also checks befo
 
 ## Diagnostics
 
-| Error number | Name | Suggested check |
+When Serial Monitor prints `reported code` or `Nostr error`, look up the number below. The [publishing outcomes](#publishing) use a separate set of numbers.
+
+| Code | `Nostr::Error` | What to check |
 | ---: | --- | --- |
-| 0–3 | Configuration, Allocation, Oversize, PoolFull | Check settings, free blocks and the encoded byte limit. |
-| 4–7 | Timeout, Protocol, InvalidEvent, Disconnected | Check Wi-Fi, service frequency, relay behavior, time and trust roots. |
-| 8 | Gap | Review history and the recovery limit. |
-| 9–10 | AuthRequired, AuthDenied | Verify relay and identity before approving anything. |
-| 11–14 | InboxUnavailable, Busy, Crypto, Closed | Check the inbox list, pending operations, key and relay policy. |
-| 15 | Notice | The relay sent an informational response. |
+| 0 | `Configuration` | Check the address, profile and settings passed to `begin`. |
+| 1 | `Allocation` | Check available memory and the largest free block. Reduce buffer sizes or the number of active relays. |
+| 2 | `Oversize` | The client skipped a message larger than `maxMessage`. Increase the limit if memory allows. |
+| 3 | `PoolFull` | All suitable buffers were busy. Narrow the subscriptions or use the PSRAM profile. |
+| 4 | `Timeout` | Check Wi-Fi, relay responsiveness and how often the sketch calls `loop()`. |
+| 5 | `Protocol` | Check that the URL points to a Nostr WebSocket relay. |
+| 6 | `InvalidEvent` | The client discarded an event that failed validation. Check the sender and relay if it persists. |
+| 7 | `Disconnected` | Check Wi-Fi and relay availability. Keep calling `loop()` to reconnect. |
+| 8 | `Gap` | Some events may be missing. Check the history and recovery limits. |
+| 9 | `AuthRequired` | The relay requested authentication. Review the URL and identity before opting in. |
+| 10 | `AuthDenied` | The relay refused authentication. Check its access policy and the board clock. |
+| 11 | `InboxUnavailable` | Check the signed kind 10050 inbox lists and the discovery relay. |
+| 12 | `Busy` | Wait for the current operation to finish. |
+| 13 | `Crypto` | Check key format, message size and available memory. |
+| 14 | `Closed` | The relay closed a subscription. Check the filter and access policy. |
+| 15 | `Notice` | The relay sent an informational message. |
+
+### Memory counters
 
 `liveRx` and `peakRx` count payload bytes in assembly, `reservedRx` counts full receive buffers, and `liveTx` and `peakTx` track retained publish payloads. TLS records, parser state, sketch allocations and temporary crypto memory are separate. Check board heap and stack telemetry as well.
