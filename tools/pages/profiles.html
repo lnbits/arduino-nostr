@@ -1,0 +1,21 @@
+<div class="profile" data-selected="standard">
+<div class="picker" role="group" aria-label="Memory profile">
+<button data-profile="standard" aria-pressed="true">Standard</button>
+<button data-profile="psram" aria-pressed="false">PSRAM</button>
+</div>
+<div class="diagram">
+<svg viewBox="0 0 275 112" role="img" aria-label="ESP32 connections to active relays">
+<g fill="none" stroke="currentColor" stroke-width="2">
+<path d="M20 39h13m-13 10h13m-13 10h13m-13 10h13M50 17v13m12-13v13m12-13v13M50 80v13m12-13v13m12-13v13M92 43h25l21-23h46M92 55h92"/>
+<path class="extra" d="M92 67h25l21 23h46"/>
+<rect x="33" y="28" width="59" height="54" rx="6" fill="var(--chip)"/>
+<rect x="39" y="34" width="47" height="42" rx="2" stroke-width=".8"/>
+<g fill="var(--surface)"><circle cx="181" cy="20" r="4"/><circle cx="181" cy="55" r="4"/><circle class="extra" cx="181" cy="90" r="4"/></g></g>
+<g fill="currentColor" font-family="monospace" font-size="12">
+<text x="44" y="60" font-size="12" font-weight="700">ESP32</text>
+<text x="194" y="24">Relay 1</text><text x="194" y="59">Relay 2</text><text class="extra" x="194" y="94">Relay 3</text></g>
+</svg>
+<div class="figures" aria-live="polite"><div><strong id="connections">2</strong>Active relays</div><div><strong id="limit">8 KiB</strong>Message limit</div><div><strong id="pool">8 KiB</strong>Receive pool</div></div>
+</div>
+<div class="snippet"><code id="config">Nostr::Config config(Nostr::Profile::Standard);</code><button class="copy" aria-label="Copy configuration">Copy</button></div>
+</div>

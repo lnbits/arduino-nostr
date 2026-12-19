@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$title · Arduino Nostr</title>
+<meta name="description" content="$description">
+<link rel="icon" href="assets/mark.svg">
+<link rel="alternate" type="text/markdown" href="$slug.md">
+<link rel="describedby" href="llms.txt">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="search-index.js"></script>
+<script defer src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="bar">
+<button id="menu" class="square" aria-controls="nav" aria-expanded="false" aria-label="Navigation">$menu</button>
+<a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34">Arduino Nostr</a>
+<span class="version">$version</span>
+<button id="find" aria-label="Search documentation">$glass<span>Search docs</span><kbd>/</kbd></button>
+<a class="repo" href="$repo" aria-label="Arduino Nostr on GitHub">$github<span>GitHub</span></a>
+<button id="theme" class="square" aria-label="Switch theme">$moon</button>
+</div></header>
+<div class="layout">
+<nav id="nav" aria-label="Documentation">$nav</nav>
+<main id="content">
+<div class="section-line"><span>$group</span><a href="$slug.md">$file Markdown</a></div>
+<article>$content</article>
+<div class="next-links">$paging</div>
+</main>
+<aside aria-label="Page contents">$toc</aside>
+</div>
+<dialog id="search" aria-label="Search documentation">
+<form method="dialog"><label for="query">$glass</label><input type="search" id="query" placeholder="Search guides and examples" aria-label="Search terms" autocomplete="off"><button>Esc</button></form>
+<div id="matches" aria-live="polite"></div>
+</dialog>
+</body>
+</html>

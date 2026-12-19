@@ -1,0 +1,168 @@
+utc,relay_event,endpoint,detail
+2026-12-19T07:31:12.032Z,note timing,/psram/2,bytes 32769 ms 6514 waiting 4
+2026-12-19T07:31:12.186Z,note timing,/psram/1,bytes 32769 ms 6521 waiting 4
+2026-12-19T07:31:12.194Z,note timing,/psram/0,bytes 32769 ms 6668 waiting 4
+2026-12-19T07:31:30.546Z,note timing,/psram/0,bytes 480 ms 117 waiting 3
+2026-12-19T07:31:34.620Z,private copy,/psram/inbox,true
+2026-12-19T07:31:34.792Z,private copy,/psram/0,true
+2026-12-19T07:31:35.590Z,catch-up,/psram/2,limit 10
+2026-12-19T07:31:42.703Z,note timing,/psram/1,bytes 32769 ms 4003 waiting 3
+2026-12-19T07:31:43.267Z,note timing,/psram/0,bytes 32769 ms 4763 waiting 3
+2026-12-19T07:31:52.210Z,note timing,/psram/0,bytes 32767 ms 6856 waiting 2
+2026-12-19T07:31:57.214Z,note timing,/psram/1,bytes 32768 ms 5469 waiting 2
+2026-12-19T07:31:58.030Z,note timing,/psram/0,bytes 32767 ms 5819 waiting 3
+2026-12-19T07:31:59.884Z,planned close after pong,/psram/1,
+2026-12-19T07:32:00.878Z,catch-up,/psram/backup,limit 10
+2026-12-19T07:32:04.374Z,note timing,/psram/0,bytes 32768 ms 6344 waiting 6
+2026-12-19T07:32:08.199Z,note timing,/psram/2,bytes 32767 ms 4816 waiting 2
+2026-12-19T07:32:12.250Z,note timing,/psram/0,bytes 32769 ms 5189 waiting 6
+2026-12-19T07:32:16.739Z,note timing,/psram/2,bytes 32768 ms 4725 waiting 1
+2026-12-19T07:32:24.226Z,note timing,/psram/2,bytes 32769 ms 4158 waiting 4
+2026-12-19T07:32:24.237Z,note timing,/psram/backup,bytes 32768 ms 13218 waiting 6
+2026-12-19T07:32:28.982Z,note timing,/psram/0,bytes 32767 ms 12681 waiting 9
+2026-12-19T07:32:36.776Z,note timing,/psram/backup,bytes 32769 ms 12539 waiting 10
+2026-12-19T07:32:39.226Z,note timing,/psram/0,bytes 32767 ms 10243 waiting 14
+2026-12-19T07:32:39.664Z,private copy,/psram/inbox,true
+2026-12-19T07:32:41.267Z,note timing,/psram/2,bytes 32769 ms 4811 waiting 4
+2026-12-19T07:32:42.790Z,catch-up,/psram/backup,limit 10
+2026-12-19T07:32:43.245Z,private copy,/psram/0,true
+2026-12-19T07:32:43.245Z,note timing,/psram/0,bytes 32768 ms 4018 waiting 14
+2026-12-19T07:32:48.297Z,note timing,/psram/0,bytes 32768 ms 5052 waiting 14
+2026-12-19T07:32:48.308Z,note timing,/psram/2,bytes 32767 ms 4554 waiting 3
+2026-12-19T07:32:53.520Z,fixture backlog exceeded,/psram/0,
+2026-12-19T07:32:55.417Z,authentication,/psram/0,true
+2026-12-19T07:32:55.458Z,catch-up,/psram/0,limit 10
+2026-12-19T07:32:57.255Z,note timing,/psram/2,bytes 32768 ms 6091 waiting 6
+2026-12-19T07:33:01.956Z,note timing,/psram/2,bytes 32768 ms 4700 waiting 6
+2026-12-19T07:33:09.258Z,note timing,/psram/0,bytes 32768 ms 4227 waiting 1
+2026-12-19T07:33:13.248Z,note timing,/psram/2,bytes 32767 ms 4924 waiting 6
+2026-12-19T07:33:23.755Z,note timing,/psram/2,bytes 32769 ms 5421 waiting 6
+2026-12-19T07:33:34.710Z,private copy,/psram/inbox,true
+2026-12-19T07:33:35.331Z,private copy,/psram/0,true
+2026-12-19T07:33:36.018Z,catch-up,/psram/2,limit 10
+2026-12-19T07:33:54.258Z,note timing,/psram/0,bytes 32769 ms 8582 waiting 5
+2026-12-19T07:33:59.259Z,note timing,/psram/backup,bytes 32767 ms 6192 waiting 2
+2026-12-19T07:33:59.765Z,note timing,/psram/2,bytes 32768 ms 5749 waiting 1
+2026-12-19T07:33:59.984Z,note timing,/psram/0,bytes 32769 ms 5726 waiting 5
+2026-12-19T07:34:04.898Z,note timing,/psram/0,bytes 32767 ms 4860 waiting 4
+2026-12-19T07:34:24.282Z,note timing,/psram/backup,bytes 32768 ms 7265 waiting 3
+2026-12-19T07:34:27.781Z,note timing,/psram/0,bytes 32768 ms 4447 waiting 5
+2026-12-19T07:34:29.283Z,note timing,/psram/backup,bytes 32769 ms 5001 waiting 4
+2026-12-19T07:34:31.190Z,note timing,/psram/2,bytes 32767 ms 4743 waiting 2
+2026-12-19T07:34:35.812Z,private copy,/psram/inbox,true
+2026-12-19T07:34:35.969Z,private copy,/psram/0,true
+2026-12-19T07:34:36.397Z,catch-up,/psram/2,limit 10
+2026-12-19T07:34:39.792Z,note timing,/psram/backup,bytes 32767 ms 6024 waiting 3
+2026-12-19T07:34:45.339Z,note timing,/psram/backup,bytes 32768 ms 5547 waiting 6
+2026-12-19T07:34:52.298Z,note timing,/psram/backup,bytes 32768 ms 6959 waiting 6
+2026-12-19T07:34:52.310Z,note timing,/psram/0,bytes 32767 ms 4505 waiting 2
+2026-12-19T07:34:52.318Z,note timing,/psram/2,bytes 32768 ms 4308 waiting 0
+2026-12-19T07:34:59.798Z,note timing,/psram/0,bytes 32767 ms 7488 waiting 4
+2026-12-19T07:34:59.811Z,note timing,/psram/backup,bytes 32769 ms 7512 waiting 8
+2026-12-19T07:35:00.797Z,note timing,/psram/2,bytes 32769 ms 4483 waiting 3
+2026-12-19T07:35:05.724Z,note timing,/psram/0,bytes 32768 ms 5926 waiting 6
+2026-12-19T07:35:05.817Z,note timing,/psram/backup,bytes 32769 ms 6006 waiting 10
+2026-12-19T07:35:20.813Z,note timing,/psram/2,bytes 32768 ms 10661 waiting 6
+2026-12-19T07:35:23.321Z,note timing,/psram/0,bytes 32767 ms 7405 waiting 7
+2026-12-19T07:35:31.418Z,note timing,/psram/0,bytes 32768 ms 8096 waiting 8
+2026-12-19T07:35:36.359Z,private copy,/psram/inbox,true
+2026-12-19T07:35:38.919Z,authentication,/psram/0,true
+2026-12-19T07:35:39.029Z,catch-up,/psram/0,limit 10
+2026-12-19T07:35:39.272Z,private copy,/psram/0,true
+2026-12-19T07:35:40.844Z,note timing,/psram/2,bytes 32768 ms 4451 waiting 5
+2026-12-19T07:35:55.916Z,note timing,/psram/2,bytes 32767 ms 4881 waiting 6
+2026-12-19T07:35:56.845Z,note timing,/psram/backup,bytes 32769 ms 7705 waiting 11
+2026-12-19T07:36:03.279Z,note timing,/psram/0,bytes 32767 ms 4214 waiting 1
+2026-12-19T07:36:09.863Z,note timing,/psram/0,bytes 32768 ms 4007 waiting 1
+2026-12-19T07:36:21.641Z,note timing,/psram/2,bytes 32769 ms 5543 waiting 5
+2026-12-19T07:36:22.161Z,note timing,/psram/0,bytes 32767 ms 4270 waiting 1
+2026-12-19T07:36:24.869Z,note timing,/psram/backup,bytes 32767 ms 6500 waiting 9
+2026-12-19T07:36:25.893Z,note timing,/psram/2,bytes 32769 ms 4251 waiting 5
+2026-12-19T07:36:31.874Z,note timing,/psram/backup,bytes 32768 ms 7004 waiting 12
+2026-12-19T07:36:32.379Z,note timing,/psram/0,bytes 32768 ms 7004 waiting 4
+2026-12-19T07:36:35.007Z,note timing,/psram/2,bytes 32767 ms 6316 waiting 7
+2026-12-19T07:36:38.513Z,private copy,/psram/inbox,true
+2026-12-19T07:36:38.691Z,private copy,/psram/0,true
+2026-12-19T07:36:41.102Z,catch-up,/psram/backup,limit 10
+2026-12-19T07:36:47.885Z,note timing,/psram/2,bytes 32769 ms 4237 waiting 7
+2026-12-19T07:36:52.067Z,note timing,/psram/0,bytes 32768 ms 4170 waiting 5
+2026-12-19T07:37:00.847Z,note timing,/psram/0,bytes 32769 ms 4934 waiting 5
+2026-12-19T07:37:04.250Z,note timing,/psram/backup,bytes 32768 ms 10234 waiting 2
+2026-12-19T07:37:11.568Z,note timing,/psram/0,bytes 32767 ms 8552 waiting 8
+2026-12-19T07:37:12.560Z,note timing,/psram/2,bytes 32769 ms 8820 waiting 11
+2026-12-19T07:37:17.118Z,note timing,/psram/backup,bytes 32767 ms 4121 waiting 3
+2026-12-19T07:37:18.284Z,note timing,/psram/2,bytes 32767 ms 4387 waiting 10
+2026-12-19T07:37:22.427Z,note timing,/psram/0,bytes 32768 ms 4812 waiting 8
+2026-12-19T07:37:22.465Z,note timing,/psram/backup,bytes 32767 ms 5347 waiting 3
+2026-12-19T07:37:24.294Z,note timing,/psram/2,bytes 32767 ms 6010 waiting 12
+2026-12-19T07:37:27.249Z,note timing,/psram/0,bytes 32769 ms 4822 waiting 11
+2026-12-19T07:37:28.971Z,note timing,/psram/backup,bytes 32768 ms 6506 waiting 6
+2026-12-19T07:37:32.701Z,note timing,/psram/2,bytes 32768 ms 8407 waiting 14
+2026-12-19T07:37:33.927Z,note timing,/psram/backup,bytes 32768 ms 4956 waiting 6
+2026-12-19T07:37:34.117Z,note timing,/psram/0,bytes 32769 ms 6868 waiting 11
+2026-12-19T07:37:36.932Z,note timing,/psram/2,bytes 32768 ms 4231 waiting 14
+2026-12-19T07:37:40.985Z,note timing,/psram/0,bytes 32767 ms 6640 waiting 11
+2026-12-19T07:37:41.021Z,note timing,/psram/2,bytes 32769 ms 4089 waiting 14
+2026-12-19T07:37:41.711Z,note timing,/psram/backup,bytes 32769 ms 7784 waiting 8
+2026-12-19T07:37:46.953Z,note timing,/psram/backup,bytes 32769 ms 5242 waiting 10
+2026-12-19T07:37:47.957Z,private copy,/psram/inbox,true
+2026-12-19T07:37:48.007Z,fixture backlog exceeded,/psram/0,
+2026-12-19T07:37:51.146Z,catch-up,/psram/2,limit 10
+2026-12-19T07:37:52.857Z,note timing,/psram/backup,bytes 32767 ms 5856 waiting 9
+2026-12-19T07:37:57.545Z,note timing,/psram/backup,bytes 32767 ms 4688 waiting 10
+2026-12-19T07:38:01.961Z,note timing,/psram/backup,bytes 32768 ms 4416 waiting 12
+2026-12-19T07:38:05.427Z,authentication,/psram/0,true
+2026-12-19T07:38:05.456Z,catch-up,/psram/0,limit 10
+2026-12-19T07:38:14.009Z,note timing,/psram/2,bytes 32768 ms 8002 waiting 1
+2026-12-19T07:38:14.308Z,fixture backlog exceeded,/psram/backup,
+2026-12-19T07:38:16.031Z,note timing,/psram/0,bytes 32768 ms 5019 waiting 1
+2026-12-19T07:38:20.114Z,note timing,/psram/2,bytes 32768 ms 6105 waiting 4
+2026-12-19T07:38:24.436Z,catch-up,/psram/1,limit 10
+2026-12-19T07:38:26.075Z,note timing,/psram/2,bytes 32769 ms 5961 waiting 5
+2026-12-19T07:38:26.517Z,note timing,/psram/0,bytes 32769 ms 10486 waiting 5
+2026-12-19T07:38:31.987Z,note timing,/psram/2,bytes 32769 ms 5911 waiting 5
+2026-12-19T07:38:39.458Z,note timing,/psram/0,bytes 32769 ms 12941 waiting 10
+2026-12-19T07:38:42.110Z,note timing,/psram/2,bytes 32768 ms 4095 waiting 7
+2026-12-19T07:38:46.765Z,note timing,/psram/0,bytes 32767 ms 7235 waiting 9
+2026-12-19T07:38:48.370Z,note timing,/psram/1,bytes 32768 ms 6352 waiting 1
+2026-12-19T07:38:48.628Z,note timing,/psram/2,bytes 32768 ms 6518 waiting 7
+2026-12-19T07:38:53.596Z,note timing,/psram/2,bytes 32769 ms 4968 waiting 8
+2026-12-19T07:38:54.234Z,note timing,/psram/0,bytes 32767 ms 7469 waiting 12
+2026-12-19T07:38:56.106Z,note timing,/psram/1,bytes 32768 ms 7735 waiting 4
+2026-12-19T07:39:02.123Z,note timing,/psram/1,bytes 32769 ms 6017 waiting 5
+2026-12-19T07:39:05.016Z,fixture backlog exceeded,/psram/0,
+2026-12-19T07:39:05.964Z,note timing,/psram/2,bytes 32769 ms 12367 waiting 12
+2026-12-19T07:39:08.490Z,catch-up,/psram/backup,limit 10
+2026-12-19T07:39:14.619Z,fixture backlog exceeded,/psram/2,
+2026-12-19T07:39:54.014Z,fixture backlog exceeded,/psram/1,
+2026-12-19T07:42:36.005Z,fixture backlog exceeded,/psram/2,
+2026-12-19T07:42:41.006Z,fixture backlog exceeded,/psram/0,
+2026-12-19T07:43:08.604Z,fixture backlog exceeded,/psram/backup,
+2026-12-19T07:44:54.104Z,fixture backlog exceeded,/psram/1,
+2026-12-19T07:45:00.004Z,fixture backlog exceeded,/psram/0,
+2026-12-19T07:45:18.004Z,fixture backlog exceeded,/psram/backup,
+2026-12-19T07:46:56.304Z,fixture backlog exceeded,/psram/2,
+2026-12-19T07:47:17.504Z,fixture backlog exceeded,/psram/0,
+2026-12-19T07:48:48.118Z,fixture backlog exceeded,/psram/backup,
+2026-12-19T07:49:05.516Z,fixture backlog exceeded,/psram/1,
+2026-12-19T07:51:26.303Z,fixture backlog exceeded,/psram/2,
+2026-12-19T07:51:32.604Z,fixture backlog exceeded,/psram/backup,
+2026-12-19T07:51:50.618Z,fixture backlog exceeded,/psram/0,
+2026-12-19T07:52:28.159Z,note timing,/psram/1,bytes 32768 ms 34142 waiting 13
+2026-12-19T07:52:41.514Z,fixture backlog exceeded,/psram/1,
+2026-12-19T07:52:53.016Z,fixture backlog exceeded,/psram/2,
+2026-12-19T07:53:50.303Z,fixture backlog exceeded,/psram/backup,
+2026-12-19T07:54:29.516Z,fixture backlog exceeded,/psram/1,
+2026-12-19T07:55:05.516Z,fixture backlog exceeded,/psram/2,
+2026-12-19T07:55:38.314Z,fixture backlog exceeded,/psram/0,
+2026-12-19T07:56:00.117Z,fixture backlog exceeded,/psram/backup,
+2026-12-19T07:56:32.322Z,fixture backlog exceeded,/psram/2,
+2026-12-19T07:57:18.014Z,fixture backlog exceeded,/psram/0,
+2026-12-19T07:57:41.004Z,fixture backlog exceeded,/psram/1,
+2026-12-19T07:59:11.016Z,fixture backlog exceeded,/psram/backup,
+2026-12-19T07:59:53.516Z,fixture backlog exceeded,/psram/0,
+2026-12-19T08:00:23.017Z,fixture backlog exceeded,/psram/1,
+2026-12-19T08:01:35.018Z,fixture backlog exceeded,/psram/0,
+2026-12-19T08:01:42.117Z,fixture backlog exceeded,/psram/backup,
+2026-12-19T08:02:00.618Z,fixture backlog exceeded,/psram/2,
+2026-12-19T08:02:50.312Z,fixture backlog exceeded,/psram/0,

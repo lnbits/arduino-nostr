@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get started · Arduino Nostr</title>
+<meta name="description" content="Install the library, choose a memory profile and read a public note.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="alternate" type="text/markdown" href="index.md">
+<link rel="describedby" href="llms.txt">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="search-index.js"></script>
+<script defer src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="bar">
+<button id="menu" class="square" aria-controls="nav" aria-expanded="false" aria-label="Navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34">Arduino Nostr</a>
+<span class="version">2.0.0-beta.1</span>
+<button id="find" aria-label="Search documentation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+<a class="repo" href="https://github.com/lnbits/arduino-nostr" aria-label="Arduino Nostr on GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21v-3c-3 1-4-1-4-1l-1-2m5 6v-4c0-1 .2-1.5.7-2C5 15 2 14 2 9a5 5 0 0 1 1.5-3.7C3 4 3.2 3 3.6 2c1.2 0 2.8.8 4 1.6a15 15 0 0 1 8.8 0C17.6 2.8 19 2 20.4 2c.4 1 .5 2 0 3.3A5 5 0 0 1 22 9c0 5-3 6-6.7 6 .5.5.7 1.1.7 2v4"/></svg><span>GitHub</span></a>
+<button id="theme" class="square" aria-label="Switch theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/></svg></button>
+</div></header>
+<div class="layout">
+<nav id="nav" aria-label="Documentation"><h2>Guides</h2><a href="index.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg>Get started</a><a href="projects.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Project ideas</a><a href="examples.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>Example sketches</a><a href="migration.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17l-5-5M21 17H4l5 5"/></svg>Upgrade from 0.2</a><h2>Reference</h2><a href="api.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H7v6l-3 3 3 3v6h2M15 3h2v6l3 3-3 3v6h-2"/></svg>API reference</a><a href="testing.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8m-6 0v7L4 20h16l-6-10V3M8 14h8"/></svg>Testing</a><a href="results.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16V9m6 7V3m6 13v-5"/></svg>Hardware results</a><a href="dependencies.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>Dependencies</a><h2>LLM files</h2><a href="llms.txt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/></svg>llms.txt</a><a href="llms-full.txt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/></svg>llms-full.txt</a></nav>
+<main id="content">
+<div class="section-line"><span>Guides</span><a href="index.md"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/></svg> Markdown</a></div>
+<article><h1 id="arduino-nostr-v2">Arduino Nostr v2</h1>
+<p>Read Nostr events, publish notes and exchange private messages from an ESP32 sketch over secure WebSockets. The same C++ core runs on a computer.</p><div class="actions"><a class="primary" download href="downloads/Nostr-2.0.0-beta.1.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13M7 10l5 5 5-5M4 15v6h16v-6"/></svg>Arduino ZIP</a><a href="examples.html">PlatformIO projects →</a></div><div class="profile" data-selected="standard">
+<div class="picker" role="group" aria-label="Memory profile">
+<button data-profile="standard" aria-pressed="true">Standard</button>
+<button data-profile="psram" aria-pressed="false">PSRAM</button>
+</div>
+<div class="diagram">
+<svg viewBox="0 0 275 112" role="img" aria-label="ESP32 connections to active relays">
+<g fill="none" stroke="currentColor" stroke-width="2">
+<path d="M20 39h13m-13 10h13m-13 10h13m-13 10h13M50 17v13m12-13v13m12-13v13M50 80v13m12-13v13m12-13v13M92 43h25l21-23h46M92 55h92"/>
+<path class="extra" d="M92 67h25l21 23h46"/>
+<rect x="33" y="28" width="59" height="54" rx="6" fill="var(--chip)"/>
+<rect x="39" y="34" width="47" height="42" rx="2" stroke-width=".8"/>
+<g fill="var(--surface)"><circle cx="181" cy="20" r="4"/><circle cx="181" cy="55" r="4"/><circle class="extra" cx="181" cy="90" r="4"/></g></g>
+<g fill="currentColor" font-family="monospace" font-size="12">
+<text x="44" y="60" font-size="12" font-weight="700">ESP32</text>
+<text x="194" y="24">Relay 1</text><text x="194" y="59">Relay 2</text><text class="extra" x="194" y="94">Relay 3</text></g>
+</svg>
+<div class="figures" aria-live="polite"><div><strong id="connections">2</strong>Active relays</div><div><strong id="limit">8 KiB</strong>Message limit</div><div><strong id="pool">8 KiB</strong>Receive pool</div></div>
+</div>
+<div class="snippet"><code id="config">Nostr::Config config(Nostr::Profile::Standard);</code><button class="copy" aria-label="Copy configuration">Copy</button></div>
+</div>
+
+<p><strong>Development build.</strong> The standard ESP32 passed the six-hour lab test. The three-relay ESP32-S3 run met the memory limits but failed the delivery and recovery checks. See <a href="results.html#six-hour-hardware-results">hardware measurements</a> before choosing a profile.</p>
+<h2 id="whats-new-in-v2">What's new in v2</h2>
+<p><code>Nostr::Client</code> replaces the 0.2.x relay manager and message queue. The <a href="migration.html">migration guide</a> maps the old API to the new one.</p>
+<ul>
+<li><strong>ESP32 builds</strong> no longer require <code>links2004/WebSockets</code>, <code>ArduinoJson</code> or <code>uBitcoin</code>. V2 handles WebSocket framing and JSON parsing directly, bundles Bitcoin Core’s <a href="dependencies.html">libsecp256k1</a> and uses Mbed TLS from the ESP32 core.</li>
+<li><strong>Fragmented WebSocket messages</strong> are reassembled before parsing. The default limit per complete message is 8 KiB on Standard and 32 KiB on PSRAM. If memory permits, use <code>Config::maxMessage</code> to <a href="api.html#relay-pool-and-wire-limits">raise the limit to 256 KiB</a>.</li>
+<li><strong>Event callbacks</strong> receive a parsed <code>Nostr::Event</code> after the client verifies the event ID and Schnorr signature and checks your filter.</li>
+<li><strong>Relay pools</strong> restore subscriptions after a disconnect and can switch to a backup relay. When you publish, <a href="api.html#publishing"><code>onDelivery</code></a> reports a separate result for each relay.</li>
+<li><strong>Private messages</strong> use <a href="api.html#encryption-and-authentication">NIP-17 with NIP-44 encryption</a>. You can also <a href="examples.html#relayauth">enable NIP-42 authentication</a> for individual relays.</li>
+</ul>
+<h2 id="read-a-public-note">Read a public note</h2>
+<p>You need an ESP32, Wi-Fi with Internet access and Arduino IDE. No signing key is required.</p>
+<ol>
+<li>In Boards Manager install <strong>esp32 by Espressif Systems 2.0.17</strong>. Select your board and serial port.</li>
+<li>Install the library ZIP using <strong>Sketch → Include Library → Add .ZIP Library</strong>. For a source checkout, copy the folder containing <code>library.properties</code> and <code>src</code> into your sketchbook’s <code>libraries</code> directory. Remove older copies of Nostr and reopen the IDE.</li>
+<li>Open <strong>File → Examples → Nostr → ReadNote</strong>. Save a local copy and set <code>ssid</code> and <code>password</code> in that copy. Keep it private.</li>
+<li>Upload and open Serial Monitor at <strong>115200 baud</strong>. Allow time for Wi-Fi and clock synchronization. You should see a relay URL, eight characters of an author’s public key and a note preview. Public content comes from other people.</li>
+<li>Change <code>notes.limit</code> from <code>1</code> to <code>0</code> to request only live events. A quiet relay may take time to produce a result.</li>
+</ol>
+<p>The <a href="examples.html#readnote">complete sketch</a> calls <code>nostr.begin(relay)</code>, installs an error callback, subscribes with a <code>Nostr::Filter</code> and calls <code>nostr.loop()</code> every pass. A successful <code>begin</code> reserves local resources. Check <code>nostr.stats().connected</code> for open connections.</p>
+<p>PlatformIO users can copy the library into <code>lib/Nostr</code>, select <code>platform = platformio/espressif32@6.12.0</code> and <code>framework = arduino</code>, and use a sketch as <code>src/main.ino</code>.</p>
+<h2 id="choose-the-memory-profile">Choose the memory profile</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th style="text-align:right">Active relays</th>
+<th style="text-align:right">Default complete message</th>
+<th>Receive storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Default <code>Nostr::Profile::Standard</code></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">8 KiB</td>
+<td>One shared full-size buffer</td>
+</tr>
+<tr>
+<td><code>Nostr::Profile::Psram</code></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">32 KiB</td>
+<td>Three external buffers totalling 96 KiB</td>
+</tr>
+</tbody>
+</table></div>
+<p>The limit includes tags, signatures, envelopes and encryption overhead. Each connection can also receive short messages up to 512 bytes without taking a large buffer. If the pool is full, the library skips that message, reports the source and continues. A board with PSRAM still needs internal memory for TLS, Wi-Fi and the loop stack.</p>
+<p><code>begin()</code> reserves the entire selected receive pool, even with a single relay. On the PSRAM profile this requests 98,307 external bytes including three string terminators. <code>stats().reservedRx</code> reports the 98,304 payload bytes. <code>end()</code> releases the pool. Choose Standard for a small sketch on either board, or lower <code>Config::maxMessage</code> before starting. See <a href="api.html#relay-pool-and-wire-limits">allocation details</a>.</p>
+<p>Enable external RAM in the board settings for the PSRAM profile. The tested T-Display-S3 AMOLED Touch has 8 MiB of OPI PSRAM and 16 MiB of flash. The examples use a 16 KiB Arduino loop stack. See the <a href="api.html">API and limits</a> before increasing buffers or adding work in callbacks.</p>
+<p>For repeated encrypted exchanges, each <code>Nostr::Key</code> caches two peer keys by default. The first successful exchange allocates 160 bytes of internal RAM on the tested ESP32 boards, plus allocator overhead. Signing or reading public notes alone uses no cache storage. Use <code>key.setPeerCacheSize(0)</code> to disable it. See <a href="api.html#repeated-exchanges-with-a-peer">peer caching</a> for expiry and cleanup.</p>
+<h2 id="examples">Examples</h2>
+<p>The <a href="projects.html">project guide</a> covers a relay monitor, a desk display and a pair of ESP32s exchanging encrypted readings. The <a href="examples.html">sketch guide</a> lists the settings, controls and expected output for each project.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Sketch</th>
+<th>What to try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="examples.html#readnote">ReadNote</a></td>
+<td>Read a public note, change the history limit and inspect connection errors.</td>
+</tr>
+<tr>
+<td><a href="examples.html#simple">Simple</a></td>
+<td>Read by default. With a disposable identity, type <strong>P</strong> in Serial Monitor to publish one public note.</td>
+</tr>
+<tr>
+<td><a href="examples.html#subscriberequest">SubscribeRequest</a></td>
+<td>Set two primaries, a backup and a catch-up limit. Watch duplicates and memory counters.</td>
+</tr>
+<tr>
+<td><a href="examples.html#lilygotdisplay">LilyGoTDisplay</a></td>
+<td>Install <strong>GFX Library for Arduino 1.4.7</strong>. On a 1.91 inch AMOLED Touch, tap to switch between Nostr statistics and memory, uptime and Wi-Fi signal in dBm.</td>
+</tr>
+<tr>
+<td><a href="examples.html#relayauth">RelayAuth</a></td>
+<td>Grant NIP-42 permission only to a relay and identity you have chosen. The default is off.</td>
+</tr>
+<tr>
+<td><a href="examples.html#encryptedevent">EncryptedEvent</a></td>
+<td>Use NIP-44 for a signed application event. Type <strong>E</strong> to publish.</td>
+</tr>
+<tr>
+<td><a href="examples.html#devicetelemetry">DeviceTelemetry</a></td>
+<td>Pair two ESP32s and send encrypted Wi-Fi, uptime and free heap readings. Press <strong>T</strong> for one report.</td>
+</tr>
+<tr>
+<td><a href="examples.html#privatemessages">PrivateMessages</a></td>
+<td>Set up an inbox and send a NIP-17 private text with <strong>D</strong>.</td>
+</tr>
+<tr>
+<td><a href="examples.html#legacynip04">LegacyNip04</a></td>
+<td>Explicitly enable deprecated kind 4 support to talk to an older peer.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Signing examples accept a 64-character lowercase hexadecimal secret. Use disposable identities for experiments. Compiled sketches can expose embedded secrets. Keep real account keys out of examples and credentials out of version control.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>Next check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Missing <code>Nostr.h</code> or an old class name</td>
+<td>Check the installation folder and remove duplicate versions. Use <code>Nostr::Client</code> alongside Arduino's <code>Client</code>.</td>
+</tr>
+<tr>
+<td>Clock sync failed</td>
+<td>Check access to the time service. Certificate checks require an accurate clock.</td>
+</tr>
+<tr>
+<td>No events</td>
+<td>Inspect the URL, connection count, history limit, author and relay authentication policy.</td>
+</tr>
+<tr>
+<td>Skipped messages</td>
+<td>Inspect <code>oversize</code>, <code>exhausted</code>, <code>invalid</code>, <code>timeouts</code> and <code>gaps</code>. Reduce concurrency or use a supported PSRAM configuration.</td>
+</tr>
+<tr>
+<td>Black LilyGo screen</td>
+<td>Check the model. This example drives the 536 × 240 AMOLED panel. The 320 × 170 LCD has different wiring.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="development">Development</h2>
+<p>Run <strong><code>tools/check.sh</code></strong> for native tests, the relay simulator and an independent local WSS exchange. No ESP32 is needed. See <a href="testing.html">testing and release checks</a>, <a href="api.html">the API reference</a> and <a href="dependencies.html">source licenses</a>.</p>
+</article>
+<div class="next-links"><a href="projects.html">Project ideas →</a></div>
+</main>
+<aside aria-label="Page contents"><h2>On this page</h2><a class="h2" href="#whats-new-in-v2">What&#x27;s new in v2</a><a class="h2" href="#read-a-public-note">Read a public note</a><a class="h2" href="#choose-the-memory-profile">Choose the memory profile</a><a class="h2" href="#examples">Examples</a><a class="h2" href="#troubleshooting">Troubleshooting</a><a class="h2" href="#development">Development</a></aside>
+</div>
+<dialog id="search" aria-label="Search documentation">
+<form method="dialog"><label for="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"/></svg></label><input type="search" id="query" placeholder="Search guides and examples" aria-label="Search terms" autocomplete="off"><button>Esc</button></form>
+<div id="matches" aria-live="polite"></div>
+</dialog>
+</body>
+</html>

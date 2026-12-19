@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hardware results · Arduino Nostr</title>
+<meta name="description" content="Review recorded measurements, failed trials and current qualification status.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="alternate" type="text/markdown" href="results.md">
+<link rel="describedby" href="llms.txt">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="search-index.js"></script>
+<script defer src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="bar">
+<button id="menu" class="square" aria-controls="nav" aria-expanded="false" aria-label="Navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34">Arduino Nostr</a>
+<span class="version">2.0.0-beta.1</span>
+<button id="find" aria-label="Search documentation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+<a class="repo" href="https://github.com/lnbits/arduino-nostr" aria-label="Arduino Nostr on GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21v-3c-3 1-4-1-4-1l-1-2m5 6v-4c0-1 .2-1.5.7-2C5 15 2 14 2 9a5 5 0 0 1 1.5-3.7C3 4 3.2 3 3.6 2c1.2 0 2.8.8 4 1.6a15 15 0 0 1 8.8 0C17.6 2.8 19 2 20.4 2c.4 1 .5 2 0 3.3A5 5 0 0 1 22 9c0 5-3 6-6.7 6 .5.5.7 1.1.7 2v4"/></svg><span>GitHub</span></a>
+<button id="theme" class="square" aria-label="Switch theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/></svg></button>
+</div></header>
+<div class="layout">
+<nav id="nav" aria-label="Documentation"><h2>Guides</h2><a href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg>Get started</a><a href="projects.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Project ideas</a><a href="examples.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>Example sketches</a><a href="migration.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17l-5-5M21 17H4l5 5"/></svg>Upgrade from 0.2</a><h2>Reference</h2><a href="api.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H7v6l-3 3 3 3v6h2M15 3h2v6l3 3-3 3v6h-2"/></svg>API reference</a><a href="testing.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8m-6 0v7L4 20h16l-6-10V3M8 14h8"/></svg>Testing</a><a href="results.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16V9m6 7V3m6 13v-5"/></svg>Hardware results</a><a href="dependencies.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>Dependencies</a><h2>LLM files</h2><a href="llms.txt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/></svg>llms.txt</a><a href="llms-full.txt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/></svg>llms-full.txt</a></nav>
+<main id="content">
+<div class="section-line"><span>Reference</span><a href="results.md"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/></svg> Markdown</a></div>
+<article><h1 id="v2-development-measurements">V2 development measurements</h1>
+<p><strong>2.0.0-beta.1 passed the six-hour check on the standard ESP32 and failed on the LilyGo ESP32-S3.</strong> Both boards met the memory thresholds. Full qualification remains open. These measurements from 18–19 December 2026 used synthetic accounts and private relays. They do not predict public relay availability or certify the implementation for production key custody.</p>
+<h2 id="six-hour-hardware-results">Six-hour hardware results</h2>
+<p>The two boards shared a local WSS test server. The standard board used two connections and an 8 KiB shared receive buffer. The S3 used three connections and three 32 KiB external buffers. Both ran Arduino-ESP32 2.0.17 on PlatformIO espressif32 6.12.0 with a 16 KiB loop stack.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measurement</th>
+<th style="text-align:right">Standard ESP32</th>
+<th style="text-align:right">LilyGo ESP32-S3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Six-hour verdict</td>
+<td style="text-align:right"><strong>Passed</strong></td>
+<td style="text-align:right"><strong>Failed</strong></td>
+</tr>
+<tr>
+<td>Verified public events</td>
+<td style="text-align:right">10,085</td>
+<td style="text-align:right">16,743</td>
+</tr>
+<tr>
+<td>Confirmed / expected publish receipts</td>
+<td style="text-align:right">3,636 / 3,636</td>
+<td style="text-align:right">3,749 / 3,750</td>
+</tr>
+<tr>
+<td>Verified recipient / sender copies</td>
+<td style="text-align:right">361 / 361</td>
+<td style="text-align:right">267 / 266</td>
+</tr>
+<tr>
+<td>Planned relay switches completed</td>
+<td style="text-align:right">36 / 36</td>
+<td style="text-align:right">27 / 36</td>
+</tr>
+<tr>
+<td>Slowest completed switch</td>
+<td style="text-align:right">2,266 ms</td>
+<td style="text-align:right">4,003 ms</td>
+</tr>
+<tr>
+<td>Unexpected disconnects / timeouts / unknown deliveries</td>
+<td style="text-align:right">0 / 0 / 0</td>
+<td style="text-align:right">61 / 31 / 1</td>
+</tr>
+<tr>
+<td>Deliberate oversize and pool skips, combined</td>
+<td style="text-align:right">5,357</td>
+<td style="text-align:right">6,478</td>
+</tr>
+<tr>
+<td>Peak receive payload, including short buffers</td>
+<td style="text-align:right">8,672 B</td>
+<td style="text-align:right">98,304 B</td>
+</tr>
+<tr>
+<td>Largest interval between polls</td>
+<td style="text-align:right">634 ms</td>
+<td style="text-align:right">399 ms</td>
+</tr>
+<tr>
+<td>Minimum free internal RAM</td>
+<td style="text-align:right">42,524 B</td>
+<td style="text-align:right">142,248 B</td>
+</tr>
+<tr>
+<td>Minimum sampled largest internal block</td>
+<td style="text-align:right">49,140 B</td>
+<td style="text-align:right">131,060 B</td>
+</tr>
+<tr>
+<td>Minimum loop stack margin</td>
+<td style="text-align:right">8,780 B</td>
+<td style="text-align:right">8,556 B</td>
+</tr>
+<tr>
+<td>Median Wi-Fi signal</td>
+<td style="text-align:right">−42 dBm</td>
+<td style="text-align:right">−59 dBm</td>
+</tr>
+</tbody>
+</table></div>
+<p>The S3 recorded 93 error callbacks. A timeout can also cause a disconnect, so those callbacks do not represent 93 separate outages. The <a href="#s3-relay-disconnects">disconnect analysis</a> explains the shortfall in planned switches. The last part of the S3 run exercised receive traffic and reconnection with no further scheduled publishing.</p>
+<h3 id="memory-during-the-run">Memory during the run</h3>
+<p>The table compares the medians during minutes 10–20 with the final ten minutes. Neither board lost more than the allowed 8 KiB in any of these measures. The S3's reduced workload after the failed send limits what can be inferred about sustained memory use under full load.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measurement</th>
+<th style="text-align:right">Standard ESP32</th>
+<th style="text-align:right">LilyGo ESP32-S3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Free internal RAM</td>
+<td style="text-align:right">91,224 → 91,184 B</td>
+<td style="text-align:right">159,232 → 159,416 B</td>
+</tr>
+<tr>
+<td>Largest internal block</td>
+<td style="text-align:right">77,812 → 77,812 B</td>
+<td style="text-align:right">143,348 → 139,252 B</td>
+</tr>
+<tr>
+<td>Free PSRAM</td>
+<td style="text-align:right">None fitted</td>
+<td style="text-align:right">7,997,763 → 7,997,763 B</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="assets/soak-standard.svg"><img src="assets/soak-standard.svg" alt="Standard ESP32 internal memory over six hours" /></a></p>
+<p><a href="assets/soak-standard-minutes.csv">Standard ESP32 minute data</a></p>
+<p><a href="assets/soak-s3.svg"><img src="assets/soak-s3.svg" alt="LilyGo ESP32-S3 internal memory over six hours" /></a></p>
+<p><a href="assets/soak-s3-minutes.csv">LilyGo ESP32-S3 minute data</a></p>
+<h3 id="timing-and-build-identification">Timing and build identification</h3>
+<p>On 19 December 2026 the standard capture ran from 03:11:30.857 to 09:11:34.755 UTC. The S3 capture ran from 03:11:31.326 to 09:11:31.860 UTC. The duration changed to six hours while the original 24-hour firmware was running. <a href="testing.html#reading-the-original-six-hour-checkpoint">Host observers</a> checked both clocks. No previous attempts were combined. The standard observer allowed 3.9 seconds for an in-progress private exchange to settle. The S3 already had a failed exchange and was captured at the first six-hour sample with an explicit failure marker.</p>
+<p>The original source manifest contained 112 files. The following SHA-256 digests identify the tested artifacts. The updated six-hour build configuration and diagnostic changes came after the run.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source manifest</td>
+<td><code>e407712818d97fcc3d39fdfe4539f414ef6f842f635daf2142ff810063301ce7</code></td>
+</tr>
+<tr>
+<td>Standard firmware</td>
+<td><code>0c94b11e795c0ba297fe1df6435771e4ccf33b0ebe9a39dca33ed7fb21159850</code></td>
+</tr>
+<tr>
+<td>S3 firmware</td>
+<td><code>e681af9ff839f0e8e81a62bfc8787931c75a386b53fad06e05521989c77f8de2</code></td>
+</tr>
+<tr>
+<td>Standard capture</td>
+<td><code>5a7adfb2553600c2d3615017ce65c3251975f03b995aa6270ecba196302a7bc8</code></td>
+</tr>
+<tr>
+<td>S3 capture</td>
+<td><code>35c24ae6641edc74e9babada6d8223e60029c7709921bdd4fd79801181724429</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="other-checks">Other checks</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Native unit, relay simulation, independent local WSS</td>
+<td>Passed with AddressSanitizer and UndefinedBehaviorSanitizer, with legacy messaging both disabled and enabled</td>
+</tr>
+<tr>
+<td>Two DeviceTelemetry sketches on desktop</td>
+<td>Four signed readings accepted and decrypted. Both sketches discarded duplicate and misaddressed events.</td>
+</tr>
+<tr>
+<td>Forced WSS disconnects on desktop</td>
+<td>Both telemetry sketches recovered three times after the relay withheld acknowledgements. Each received all five peer readings once and confirmed both sends after the last reconnect.</td>
+</tr>
+<tr>
+<td>Eight-second relay outage</td>
+<td>The desktop sketches reconnected 15.008 and 15.010 seconds after the cut. Both exchanged two further acknowledged readings.</td>
+</tr>
+<tr>
+<td>16.5 seconds of silence</td>
+<td>Both desktop clients timed out the old publish and continued over the same sockets. Late replies did not confirm a newer event.</td>
+</tr>
+<tr>
+<td>Arduino CLI and PlatformIO, LilyGo ESP32-S3</td>
+<td>Nine examples built with each tool</td>
+</tr>
+<tr>
+<td>Arduino CLI and PlatformIO, generic ESP32</td>
+<td>Eight applicable examples built with each tool</td>
+</tr>
+<tr>
+<td>Three connections, 32 KiB, PSRAM</td>
+<td>Short test passed on the LilyGo</td>
+</tr>
+<tr>
+<td>Two connections, 8 KiB, no PSRAM</td>
+<td>Short test passed on ESP32-D0WD-V3</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s3-relay-disconnects">S3 relay disconnects</h2>
+<p>At 07:32:53.520 UTC the test relay closed the S3's authenticated WebSocket. Its outgoing queue already held 14 descriptions waiting behind a note in flight. The device authenticated again at 07:32:55.417 and requested up to ten missed events. The <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/incident-s3.csv">relay log excerpt</a> shows that sequence, the next interruption, all 36 queue overflows through 08:03 and the slowest observed pong in that interval.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>S3 observation</th>
+<th style="text-align:right">First four hours</th>
+<th style="text-align:right">Minutes 266–291</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Median Wi-Fi signal</td>
+<td style="text-align:right">−59 dBm</td>
+<td style="text-align:right">−69 dBm</td>
+</tr>
+<tr>
+<td>Verified notes per minute</td>
+<td style="text-align:right">48.2</td>
+<td style="text-align:right">24.6</td>
+</tr>
+<tr>
+<td>Relay queue overflows</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">34</td>
+</tr>
+<tr>
+<td>Note-to-pong intervals of at least 4 seconds</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">356</td>
+</tr>
+</tbody>
+</table></div>
+<p>The longest interval in the second window was 34.142 seconds. These times include intentional waits between fragments. The standard board held near −42 dBm and verified about 28 notes per minute in both windows. The S3 slowdown coincided with weaker signal. Traffic recovered while the signal was still around −70 dBm, so signal strength alone does not explain it.</p>
+<p>At 07:37:47.957 the recipient's relay verified one private copy. Fifty milliseconds later the sender's relay closed its socket with a full queue. The library returned <code>DeliveryUnknown</code> for that copy. This outcome leaves delivery uncertain. The lab counted the error, then waited for two successes before scheduling another send or planned failover. The sender count stayed at 266 and the recipient count at 267. The S3 continued to receive and verify events. Its screen remained on “Inbox switch” because the test sketch used those same success counters to change the label.</p>
+<h3 id="follow-up-on-the-lilygo">Follow-up on the LilyGo</h3>
+<p>The corrected test sketch tracks a completed send independently of whether both copies were accepted. A <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/lost-ack-s3.csv">separate two-minute S3 check</a> deliberately withheld the first sender acknowledgement. The device reported one unknown delivery. It continued publishing and completed both planned switches in 1,854 ms and 1,635 ms. The test relay verified 12 recipient and 12 sender copies. The board received 12 recipient acknowledgements and 11 sender acknowledgements.</p>
+<p>The firmware and validator both rejected the run with 40 of 41 receipts, as intended. This verifies that the scheduler continues after a missing reply and the error stays visible. It does not establish six-hour reliability on the S3. The <a href="testing.html#check-a-missing-sender-acknowledgement-on-hardware">diagnostic instructions</a> reproduce this check.</p>
+<h2 id="current-candidate-preflight">Current candidate preflight</h2>
+<p>These two-minute runs include the smaller Standard relay allocation, single-buffer publishing and Wi-Fi retry. Both boards verified a private message from two wraps of the same rumor and transmitted 13 private messages with a recipient and a sender copy each.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measurement</th>
+<th style="text-align:right"><a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/slots-standard.csv">Standard ESP32</a></th>
+<th style="text-align:right"><a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/slots-s3.csv">LilyGo S3</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verified public events</td>
+<td style="text-align:right">59</td>
+<td style="text-align:right">101</td>
+</tr>
+<tr>
+<td>Confirmed / expected receipts</td>
+<td style="text-align:right">38 / 38</td>
+<td style="text-align:right">43 / 43</td>
+</tr>
+<tr>
+<td>Deliberate oversize / exhausted drops</td>
+<td style="text-align:right">16 / 2</td>
+<td style="text-align:right">30 / 0</td>
+</tr>
+<tr>
+<td>Unexpected errors</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Peak receive payload including short buffers</td>
+<td style="text-align:right">8,606 B</td>
+<td style="text-align:right">98,304 B</td>
+</tr>
+<tr>
+<td>Minimum free internal RAM</td>
+<td style="text-align:right">41,072 B</td>
+<td style="text-align:right">145,852 B</td>
+</tr>
+<tr>
+<td>Smallest sampled largest internal block</td>
+<td style="text-align:right">65,524 B</td>
+<td style="text-align:right">135,156 B</td>
+</tr>
+<tr>
+<td>Task stack margin</td>
+<td style="text-align:right">8,780 B</td>
+<td style="text-align:right">8,556 B</td>
+</tr>
+<tr>
+<td>Maximum timed polling gap</td>
+<td style="text-align:right">619 ms</td>
+<td style="text-align:right">366 ms</td>
+</tr>
+<tr>
+<td>Backup promotion / return to primary</td>
+<td style="text-align:right">868 / 1,994 ms</td>
+<td style="text-align:right">879 / 2,418 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>Preflight SHA-256 digests were <code>9272277b18be32e9b5d0a2ba2c867fb030ab6ee97c3d198624fe713b7921d93d</code> for standard and <code>b3f3b40739a56258fca59ed92b7ec95524087c88f98fd05b9b0f35fa56b371f5</code> for S3.</p>
+<h2 id="first-preflight-with-reusable-tls-buffers">First preflight with reusable TLS buffers</h2>
+<p>These two-minute trials used reusable TLS record buffers and the default peer cache. Both boards completed all 13 sends to private inboxes with both copies acknowledged, switched to the backup and returned to the primary.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measurement</th>
+<th style="text-align:right"><a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/reuse-standard.csv">Standard ESP32</a></th>
+<th style="text-align:right"><a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/reuse-s3.csv">LilyGo S3</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verified public events</td>
+<td style="text-align:right">58</td>
+<td style="text-align:right">100</td>
+</tr>
+<tr>
+<td>Confirmed / expected receipts</td>
+<td style="text-align:right">38 / 38</td>
+<td style="text-align:right">43 / 43</td>
+</tr>
+<tr>
+<td>Deliberate oversize / exhausted drops</td>
+<td style="text-align:right">15 / 3</td>
+<td style="text-align:right">30 / 0</td>
+</tr>
+<tr>
+<td>Unexpected errors</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Peak receive payload including short buffers</td>
+<td style="text-align:right">8,636 B</td>
+<td style="text-align:right">98,304 B</td>
+</tr>
+<tr>
+<td>Minimum free internal RAM</td>
+<td style="text-align:right">37,252 B</td>
+<td style="text-align:right">146,032 B</td>
+</tr>
+<tr>
+<td>Smallest sampled largest internal block</td>
+<td style="text-align:right">61,428 B</td>
+<td style="text-align:right">131,060 B</td>
+</tr>
+<tr>
+<td>Task stack margin</td>
+<td style="text-align:right">8,812 B</td>
+<td style="text-align:right">8,556 B</td>
+</tr>
+<tr>
+<td>Maximum timed polling gap</td>
+<td style="text-align:right">524 ms</td>
+<td style="text-align:right">394 ms</td>
+</tr>
+<tr>
+<td>Backup promotion / return to primary</td>
+<td style="text-align:right">961 / 2,004 ms</td>
+<td style="text-align:right">688 / 2,523 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>Preflight SHA-256 digests were <code>a56c087689d25aee61bd1dd010fba5807ed5d9e2c4b57670900e5b9af9e69609</code> for standard and <code>5bdbf2de9e57a3acba74ddb95762c4a70f8e0b01d47619955446462785c1edce</code> for S3.</p>
+<h2 id="earlier-preflight-with-compact-encoding">Earlier preflight with compact encoding</h2>
+<p>Both two-minute trials below used the compact NIP-44 encoder, the default peer cache and the display with Wi-Fi signal. The full-size overlap check preceded the timed interval. Both devices sent 13 one-to-one private messages and received all 26 independent acknowledgements for those copies. They each accepted one private message from two different outer gift wraps.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align:right"><a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/compact-standard.csv">Standard ESP32</a></th>
+<th style="text-align:right"><a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/compact-s3.csv">LilyGo S3</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monitors and complete message cap</td>
+<td style="text-align:right">2 × 8 KiB with a shared buffer</td>
+<td style="text-align:right">3 × 32 KiB</td>
+</tr>
+<tr>
+<td>Verified public events</td>
+<td style="text-align:right">58</td>
+<td style="text-align:right">95</td>
+</tr>
+<tr>
+<td>Confirmed / expected receipts</td>
+<td style="text-align:right">38 / 38</td>
+<td style="text-align:right">43 / 43</td>
+</tr>
+<tr>
+<td>Deliberate oversize / exhausted drops</td>
+<td style="text-align:right">15 / 3</td>
+<td style="text-align:right">28 / 0</td>
+</tr>
+<tr>
+<td>Unexpected errors</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Peak receive payload including short buffers</td>
+<td style="text-align:right">8,672 B</td>
+<td style="text-align:right">98,304 B</td>
+</tr>
+<tr>
+<td>Minimum free internal RAM</td>
+<td style="text-align:right">38,096 B</td>
+<td style="text-align:right">137,272 B</td>
+</tr>
+<tr>
+<td>Smallest sampled largest internal block</td>
+<td style="text-align:right">28,660 B</td>
+<td style="text-align:right">112,628 B</td>
+</tr>
+<tr>
+<td>Stack margin</td>
+<td style="text-align:right">8,812 B</td>
+<td style="text-align:right">8,556 B</td>
+</tr>
+<tr>
+<td>Longest timed polling gap</td>
+<td style="text-align:right">521 ms</td>
+<td style="text-align:right">364 ms</td>
+</tr>
+<tr>
+<td>Promotion / restoration time</td>
+<td style="text-align:right">1,072 / 2,019 ms</td>
+<td style="text-align:right">833 / 1,796 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>The default PSRAM receive pool requested 98,307 bytes including terminators. Its reserved payload was 98,304 bytes. On the S3, total free PSRAM dropped from 8,113,519 B to 7,996,683 B across <code>begin()</code>, a difference of 116,836 B including other allocations. The standard board reported zero PSRAM. The S3 display and touch were active.</p>
+<p>The application binary SHA-256 values were <code>095583f50346a55f4f3d0002a6b27e7783e5a77835bcd843783e4ad3e012191c</code> for standard and <code>91eead861582cd61c80d916ebc20e93df32a330ac1dc3d5d6b9d4ddd9d02476f</code> for S3. A preflight cannot satisfy the continuous release check.</p>
+<h3 id="repeat-peer-measurements">Repeat-peer measurements</h3>
+<p>The preflight encrypted 256 ASCII bytes and checked the decrypted bytes. Both boards measured 80 bytes per cache entry, so two entries cost 160 bytes per active key before allocator overhead. The first operation in each mode was excluded. Values are medians over the following 15 operations, in milliseconds.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th style="text-align:right">Standard disabled</th>
+<th style="text-align:right">Standard warm</th>
+<th style="text-align:right">S3 disabled</th>
+<th style="text-align:right">S3 warm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NIP-44 encrypt</td>
+<td style="text-align:right">17.134</td>
+<td style="text-align:right">1.507</td>
+<td style="text-align:right">14.548</td>
+<td style="text-align:right">0.984</td>
+</tr>
+<tr>
+<td>NIP-44 decrypt</td>
+<td style="text-align:right">17.356</td>
+<td style="text-align:right">1.876</td>
+<td style="text-align:right">14.865</td>
+<td style="text-align:right">1.227</td>
+</tr>
+</tbody>
+</table></div>
+<p>This comparison isolates the payload API with and without caching on v2. Signing, network time and the one-time NIP-17 wrapping keys are outside this measurement. The <a href="dependencies.html#reference-signer-performance-changes">reference signer changes</a> informed the implementation.</p>
+<h2 id="earlier-preflight-after-the-reconnect-fix">Earlier preflight after the reconnect fix</h2>
+<p>After correcting reconnect backoff, we tested a switch to the backup and a return to the original relay on both profiles. Each board also sent 13 private messages, with two independently acknowledged encrypted copies each. Both runs passed. These are two-minute preflights. Earlier measurements below document the development sequence.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align:right"><a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/candidate-standard.csv">Standard</a></th>
+<th style="text-align:right"><a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/candidate-s3.csv">LilyGo S3</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verified public events</td>
+<td style="text-align:right">53</td>
+<td style="text-align:right">85</td>
+</tr>
+<tr>
+<td>Confirmed / expected receipts</td>
+<td style="text-align:right">38 / 38</td>
+<td style="text-align:right">43 / 43</td>
+</tr>
+<tr>
+<td>Oversize / exhausted drops</td>
+<td style="text-align:right">14 / 2</td>
+<td style="text-align:right">22 / 0</td>
+</tr>
+<tr>
+<td>Unexpected failures</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Backup promotion</td>
+<td style="text-align:right">1,055 ms</td>
+<td style="text-align:right">857 ms</td>
+</tr>
+<tr>
+<td>Return to primary</td>
+<td style="text-align:right">1,847 ms</td>
+<td style="text-align:right">1,654 ms</td>
+</tr>
+<tr>
+<td>Peak receive bytes including short buffers</td>
+<td style="text-align:right">8,672</td>
+<td style="text-align:right">98,304</td>
+</tr>
+<tr>
+<td>Minimum free internal RAM</td>
+<td style="text-align:right">44,008 B</td>
+<td style="text-align:right">138,320 B</td>
+</tr>
+<tr>
+<td>Minimum sampled largest internal block</td>
+<td style="text-align:right">53,236 B</td>
+<td style="text-align:right">112,628 B</td>
+</tr>
+<tr>
+<td>Task stack margin</td>
+<td style="text-align:right">8,908 B</td>
+<td style="text-align:right">8,684 B</td>
+</tr>
+<tr>
+<td>Maximum polling gap during workload</td>
+<td style="text-align:right">522 ms</td>
+<td style="text-align:right">395 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>The preflight firmware SHA-256 digests were <code>54245425ca1a1f5064ccca93b3862f15cf8c4ada15399b201437cc2de99442ad</code> for the standard board and <code>bd9955f94d965aa890b11183c1f5785d13af0866e60f75cd8e2448e29f43a451</code> for the S3. The builds used 46,452 B and 46,844 B of static RAM respectively. Program storage was 1,012,593 B and 1,031,717 B.</p>
+<h2 id="initial-short-trials-on-both-boards">Initial short trials on both boards</h2>
+<p>Both builds used PlatformIO espressif32 6.12.0, Arduino-ESP32 2.0.17, the Xtensa 8.4.0 toolchain (2021r2 patch 5) and a 16 KiB Arduino loop stack. The lab disabled Wi-Fi sleep. The ESP32-D0WD-V3 revision 3.1 had 4 MiB flash and reported zero PSRAM. The LilyGo T-Display-S3 AMOLED Touch had 8 MiB PSRAM, 16 MiB flash, active display and touch with GFX Library for Arduino 1.4.7.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measurement</th>
+<th style="text-align:right"><a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/qualification-standard.csv">Standard capture</a></th>
+<th style="text-align:right"><a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/qualification-s3.csv">LilyGo capture</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Timed interval after setup</td>
+<td style="text-align:right">120.001 s</td>
+<td style="text-align:right">120.000 s</td>
+</tr>
+<tr>
+<td>Verified public events by slot</td>
+<td style="text-align:right">30, 24</td>
+<td style="text-align:right">35, 33, 30</td>
+</tr>
+<tr>
+<td>Publish receipts</td>
+<td style="text-align:right">15 of 15</td>
+<td style="text-align:right">20 of 20</td>
+</tr>
+<tr>
+<td>Oversize drops</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">38</td>
+</tr>
+<tr>
+<td>No large buffer available</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Unexpected errors</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Peak simultaneous receive payload</td>
+<td style="text-align:right">8,192 B</td>
+<td style="text-align:right">98,304 B</td>
+</tr>
+<tr>
+<td>Minimum free internal RAM</td>
+<td style="text-align:right">34,620 B</td>
+<td style="text-align:right">138,004 B</td>
+</tr>
+<tr>
+<td>Smallest sampled largest internal block</td>
+<td style="text-align:right">61,428 B</td>
+<td style="text-align:right">118,772 B</td>
+</tr>
+<tr>
+<td>Loop task stack margin</td>
+<td style="text-align:right">8,908 B</td>
+<td style="text-align:right">8,668 B</td>
+</tr>
+<tr>
+<td>Longest timed gap between polls</td>
+<td style="text-align:right">529 ms</td>
+<td style="text-align:right">361 ms</td>
+</tr>
+<tr>
+<td>Longest setup gap</td>
+<td style="text-align:right">525 ms</td>
+<td style="text-align:right">722 ms</td>
+</tr>
+<tr>
+<td>Time from failover request to verified event from backup</td>
+<td style="text-align:right">1,263 ms</td>
+<td style="text-align:right">2,751 ms</td>
+</tr>
+<tr>
+<td>Static RAM reported by build</td>
+<td style="text-align:right">46,452 B</td>
+<td style="text-align:right">46,844 B</td>
+</tr>
+<tr>
+<td>Program storage</td>
+<td style="text-align:right">1,012,389 B</td>
+<td style="text-align:right">1,031,525 B</td>
+</tr>
+<tr>
+<td>Largest fitting private ASCII fixture</td>
+<td style="text-align:right">2,794 B</td>
+<td style="text-align:right">14,058 B</td>
+</tr>
+<tr>
+<td>Complete encoded publish at that size</td>
+<td style="text-align:right">7,343 B</td>
+<td style="text-align:right">27,823 B</td>
+</tr>
+</tbody>
+</table></div>
+<p>The internal low point is the allocator's lifetime minimum. The largest free block is sampled roughly once per second and can miss a transient low point. On the standard board only 1,852 bytes separated the lifetime minimum from the provisional 32 KiB requirement. Measure this again with the application, including its peripherals.</p>
+<p>The controlled relay sent signed notes at the limit, one byte below and one above, in single and fragmented frames. Maximum-size messages arrived concurrently with a ping and delayed continuation. The standard client skipped conflicting transfers and resumed delivery. The S3 held all three 32 KiB payloads simultaneously. Both boards restored a subscription on a backup after a planned disconnect.</p>
+<p>The relay required NIP-42 authentication on one connection. Two inbound gift wraps produced one private message. Each device sent two private messages, temporarily switching to the recipient's inbox, restoring its monitor and sending separate sender copies. The independent nostr-tools 2.26.1 peer checked each copy. These four acknowledgements per board are included in the counts above.</p>
+<p>A local binary search measured one-recipient NIP-17 wrapping. Padding steps, escaping, UTF-8, tags and encryption overhead affect the limit. The sizing check did not transmit the largest message. The 8 KiB and 32 KiB limits apply to the complete encoded Nostr message.</p>
+<p>The short-test application binary SHA-256 values were <code>5842f5b8c13177845eb6c0c1630f48525e73c0aee7a17befee44aef1eb59db62</code> for the standard board and <code>a9b1383b783eb9dcad94909b7cbb83dc5b4392a18a23158f1c3183bfab11a6af</code> for the LilyGo. Firmware embeds local settings and is excluded from the package. To recheck the recorded counters in a source checkout, run the following commands.</p>
+<div class="code"><div><span>sh</span><button class="copy">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>tools/report.py<span class="w"> </span>docs/results/qualification-standard.csv<span class="w"> </span>--profile<span class="w"> </span>standard
+python3<span class="w"> </span>tools/report.py<span class="w"> </span>docs/results/qualification-s3.csv<span class="w"> </span>--profile<span class="w"> </span>psram
+</code></pre></div><p>Adding <code>--release</code> must reject each short capture. See the <a href="testing.html">qualification procedure</a> for the continuous check and memory thresholds.</p>
+<h3 id="timed-recovery-check">Timed recovery check</h3>
+<p>We repeated the short trials with the same firmware hashes after aligning the fixture clock to each authenticated board and recording host timing. Both backups issued catch-up requests with limit 10. The <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/recovery-standard.csv">standard board</a> verified 52 events, received 15 of 15 acknowledgements, and reached the backup in 3,131 ms. Its minimum free internal RAM was 44,352 B. Its receive peak of 8,668 B includes a short, separate per-connection buffer alongside the shared full buffer. The <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/recovery-s3.csv">LilyGo</a> verified 91 events, received 20 of 20 acknowledgements and reached the backup in 1,501 ms. Its minimum free internal RAM was 138,360 B. Both reported zero unexpected errors.</p>
+<h3 id="interrupted-qualification-attempt">Interrupted qualification attempt</h3>
+<p>The <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/early-close-standard.csv">first standard-board capture</a> recorded unknown delivery during the planned disconnect. The relay used a 500 ms delay between queuing the acknowledgement and cutting the connection. That allowed the disconnect to overtake receipt processing. Both captures were stopped and excluded from qualification. The fixture now waits for a matching pong sent in response to a fresh ping ordered after the acknowledgement. The firmware still treats a lost acknowledgement as unknown delivery.</p>
+<p>With the same firmware and the corrected fixture the <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/pong-standard.csv">standard board</a> verified 56 events, received all 15 receipts and reached its backup in 839 ms. The <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/pong-s3.csv">S3</a> verified 98 events, received all 20 receipts and reached its backup in 1,392 ms. Each short run passed with zero unexpected errors before the continuous trial restarted.</p>
+<h3 id="recovery-delay-after-repeated-inbox-switches">Recovery delay after repeated inbox switches</h3>
+<p>The <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/retry-delay-standard.csv">next attempt</a> failed its second planned failover after about ten minutes. The standard board took 17,046 ms to return to the primary, exceeding the 15,000 ms limit. Both runs were stopped. Healthy inbox connections were increasing a counter used for exponential backoff. A series of successful switches could therefore add 16 seconds of delay.</p>
+<p>The simulator now reproduces twelve full inbox sends, each with a recipient and sender copy, followed by a return from the backup. This test failed before the change. The revised client keeps connection statistics separate from failure backoff, counts only unplanned monitor failures, and clears the penalty on subscription progress or stable operation. The original thresholds still apply.</p>
+<p>The faster preflight returned the standard board to its primary in 1,787 ms and the S3 in 1,964 ms. The <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/short-hold-s3.csv">S3 trial</a> still failed the separate overlap requirement. With a private send about every seven seconds, the maximum payload in progress reached only 81,912 B. The fixture now holds the final continuation of maximum-size messages for 2.6 seconds, up from 1.3 seconds. The required S3 peak remains 98,304 B.</p>
+<h3 id="delayed-public-acknowledgement">Delayed public acknowledgement</h3>
+<p>In a <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/delayed-receipt-s3.csv">subsequent S3 capture</a>, two receipts for one public event took about ten seconds and the third had not arrived by the 15-second deadline. The board correctly reported unknown delivery. The capture alone cannot distinguish network delay from queued test traffic. Both runs were excluded. The controlled peer now waits for a pong behind each complete note before sending another note on the same connection. This bounds queued traffic and provides independent timing data. The test retains concurrent transfers across relays and the original delivery deadline.</p>
+<h3 id="network-timing-and-simultaneous-traffic">Network timing and simultaneous traffic</h3>
+<p>With one in-flight note per relay, the <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/flow-standard.csv">standard preflight</a> verified 53 events with 38 of 38 receipts. The <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/flow-s3.csv">S3 preflight</a> verified 79 with 43 of 43 receipts. During the <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/backlog-s3.csv">next continuous attempt</a>, the host queue filled at about minute 19. The host ended three monitoring connections. The allocator's low point remained at 138,224 B, and the S3 had no receive pool exhaustion. The trial failed.</p>
+<p>The host then spread writes across smaller TLS records. A <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/weak-signal-s3.csv">weak-signal preflight</a> still timed out. With a repeater, the <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/throttled-standard.csv">standard board</a> passed. The <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/throttled-s3.csv">S3</a> delivered all 28 receipts but reached just 92,600 B of simultaneous payload during repeated inbox switches. A <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/burst-s3.csv">trial without pacing</a> reached 98,304 B but the host subsequently closed connections after its queues filled. The lab kept the bounded queue and added a dedicated simultaneous receive check before borrowing any socket. It uses paced writes and scans for the strongest access point. No delivery or failover deadline was extended.</p>
+<h3 id="standard-board-private-message-sizing">Standard-board private message sizing</h3>
+<p>The <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/cache-standard.csv">standard</a> and <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/cache-s3.csv">S3</a> short checks with the new cache passed. The <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/sizing-standard.csv">standard qualification attempt</a> then reached only 28,928 B of free internal memory during setup. This missed the 32 KiB requirement. Both captures were excluded.</p>
+<p>NIP-44 now expands Base64 backwards in the output buffer. NIP-17 rejects payloads that cannot fit through both encryption steps before constructing a seal. The sizing harness also releases the preceding result before polling. The native test <code>compactPayloads</code> exercises an 18 KiB buffer budget with a successful 2,794-byte fixture and an oversized 4,096-byte input. The encoded boundary remained unchanged on both boards. See the <a href="#current-candidate-preflight">current candidate measurements</a>.</p>
+<h3 id="s3-timeout-during-continuous-traffic">S3 timeout during continuous traffic</h3>
+<p>One <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/stall-s3.csv">S3 capture</a> began at −85 dBm and ended early after four successful relay switches. At minute 34 the radio reported −88 dBm. A publish timed out around 34 minutes 30 seconds, and three results ultimately reported unknown delivery. The relay measured 16,069 ms from starting an oversized note to receiving its pong on another connection. The board's maximum polling gap was 390 ms and its minimum free internal memory was 136,616 B. These observations show a transport delay but do not isolate its cause. The entire interval was excluded from qualification. The standard board continued independently.</p>
+<h3 id="fragmentation-on-the-standard-esp32">Fragmentation on the standard ESP32</h3>
+<p>The <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/fragmentation-standard.csv">excerpt around minute 100</a> from the earlier ESP-TLS build shows the largest allocatable internal block falling to 16,372 B during an inbox switch. That was 12 B below the 16 KiB requirement. The board still had 84,008 B free after it restored both monitors. The largest block later grew again. The capture failed the minimum requirement and both earlier builds were retired.</p>
+<p>The revised ESP32 transport uses Mbed TLS directly. Each monitoring slot keeps its two large record buffers while <a href="https://mbed-tls.readthedocs.io/projects/api/en/v2.28.6/api/file/ssl_8h/">resetting the TLS session</a> between sockets. All slots in one client share the trust configuration. The client sets the destination hostname and performs a new handshake each time. The desktop Mbed TLS test interrupted twelve connection attempts, rejected twelve wrong hostnames and completed twenty-four trusted connections on reused slots.</p>
+<h3 id="wireless-interruption-and-repeated-sizing-check">Wireless interruption and repeated sizing check</h3>
+<p>Both boards lost Wi-Fi at 03:00 GMT on 19 December, after about 4 hours 52 minutes and 30 planned recoveries each. The <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/offline-standard.csv">standard board</a> had verified 8,194 public events and the <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/offline-s3.csv">S3</a> had verified 14,073. Both reported zero signal while disconnected. The host kept recording USB samples. Neither interval counts toward qualification. The two linked excerpts cover the transition.</p>
+<p>After a restart the <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/rejoin-standard.csv">standard preflight</a> delivered all 38 receipts, but its internal memory minimum reached 32,624 B. The firmware failed the 32 KiB check. Standard now allocates state for two relay slots, approved authentication URLs use their actual length, and publishing reuses the outgoing frame to validate the signed event. The simulator verifies an 8,192-byte publish with space for one outgoing buffer plus a terminator. The lab retries Wi-Fi after 30 seconds offline and retains failures across retries.</p>
+<h2 id="earlier-development-trials">Earlier development trials</h2>
+<p>The original 0.2.0 manager at <code>6ee395d</code> ran on the same S3 with the old sketch's extra queue, WebSockets 2.7.3, ArduinoJson 6.21.6 and uBitcoin 0.2.0. The <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/baseline-s3.csv">serial capture</a> covers successive 30-second stages. Only the connection port and trust anchor were adapted for the local test. The build used 74,360 B of static RAM and 1,144,245 B of flash. The redundant standalone queue accounted for 10,252 B of static allocation.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">Requested connections</th>
+<th style="text-align:right">Minimum free internal RAM</th>
+<th style="text-align:right">Loop stack margin</th>
+<th style="text-align:right">Longest observed gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">219,948 B</td>
+<td style="text-align:right">912 B</td>
+<td style="text-align:right">5,025 ms</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">179,880 B</td>
+<td style="text-align:right">880 B</td>
+<td style="text-align:right">10,033 ms</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">140,180 B</td>
+<td style="text-align:right">832 B</td>
+<td style="text-align:right">15,040 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>The baseline shows shrinking margins and long gaps. No allocation failure was observed in that run. The old stack configuration, display driver, request mix and transport behavior differed from v2. The values do not isolate a single cause of failures or establish a like-for-like speed or memory improvement.</p>
+<p>An <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/client-s3-delayed.csv">early v2 load run</a> received only 5 of 12 acknowledgements. We corrected the fixture's sequencing around WebSocket fragments, bounded reads to four chunks per relay visit, and disabled Wi-Fi sleep in the lab. The <a href="https://github.com/lnbits/arduino-nostr/blob/main/docs/results/client-s3.csv">subsequent 90-second trial</a> delivered 43 verified events from each relay, recorded 21 of 21 acknowledgements, skipped 50 deliberate oversize messages and reported zero failures. The changes were tested together.</p>
+<h2 id="desktop-simulation">Desktop simulation</h2>
+<p>The macOS arm64 run used <code>build/sim 20231218 100000 --trace build/actions.csv</code> with sanitizers. A second run produced an identical 200,000-row action trace with SHA-256 <code>f23fb3e28d354404046156c6120bc1d8ca02c9f047a022a4ab7b11de80431639</code>. The same scheduler, frame reader and signature verifier run in both profiles. The fixed scenarios included allocation failure, a simultaneous maximum-size message on each relay and successful delivery immediately after draining skipped data.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Profile</th>
+<th style="text-align:right">Generated steps</th>
+<th style="text-align:right">Reconnects</th>
+<th style="text-align:right">Peak receive payload</th>
+<th style="text-align:right">Peak tracked buffers</th>
+<th style="text-align:right">Tracked after teardown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard</td>
+<td style="text-align:right">100,000</td>
+<td style="text-align:right">16,134</td>
+<td style="text-align:right">8,192 B</td>
+<td style="text-align:right">13,976 B</td>
+<td style="text-align:right">0 B</td>
+</tr>
+<tr>
+<td>PSRAM</td>
+<td style="text-align:right">100,000</td>
+<td style="text-align:right">18,976</td>
+<td style="text-align:right">98,304 B</td>
+<td style="text-align:right">104,961 B</td>
+<td style="text-align:right">0 B</td>
+</tr>
+</tbody>
+</table></div>
+<p>The PSRAM simulation used 98,307 bytes of explicit external storage and peaked at 6,654 bytes of other tracked storage. The standard collision skipped one message and reported pool exhaustion. The PSRAM collision accepted all three. The counters exclude OS, TLS, stack and fixed client state. The <a href="testing.html">test guide</a> explains replay and memory budgets.</p>
+<p>Both profiles passed the <a href="testing.html#simulate-a-short-internet-outage">internet outage scenarios</a> at 2, 15, 60 and 300 seconds of virtual disconnection.</p>
+<p>The simulator also exercises two failures from the S3 run. With the backup occupied it drops one authenticated connection mid-message, verifies that the other two keep delivering, then checks reauthentication, catch-up and duplicate suppression on the original relay. In a separate scenario the sender's copy of a private message times out. The test scheduler starts the next exchange and preserves the failed delivery in its counters.</p>
+<p>A Clang coverage run with NIP-04 enabled covered 2,267 of 2,471 lines (91.74%), 1,484 of 1,996 branches (74.35%) and 186 of 188 functions (98.94%). This covers native library code, including the ChaCha20 adapter. It excludes tests, sketches, system headers, vendored secp256k1 and ESP32-only code. Hardware runs supply separate evidence for the device adapter.</p>
+<h3 id="native-coverage-by-source">Native coverage by source</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>File</th>
+<th style="text-align:right">Lines</th>
+<th style="text-align:right">Branches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Nostr.cpp</code></td>
+<td style="text-align:right">89.42%</td>
+<td style="text-align:right">61.76%</td>
+</tr>
+<tr>
+<td><code>Nostr.h</code></td>
+<td style="text-align:right">94.12%</td>
+<td style="text-align:right">75.00%</td>
+</tr>
+<tr>
+<td><code>detail/Base64.cpp</code></td>
+<td style="text-align:right">100.00%</td>
+<td style="text-align:right">87.50%</td>
+</tr>
+<tr>
+<td><code>detail/Crypto.cpp</code></td>
+<td style="text-align:right">95.67%</td>
+<td style="text-align:right">72.55%</td>
+</tr>
+<tr>
+<td><code>detail/Json.cpp</code></td>
+<td style="text-align:right">88.20%</td>
+<td style="text-align:right">71.88%</td>
+</tr>
+<tr>
+<td><code>detail/Json.h</code></td>
+<td style="text-align:right">85.71%</td>
+<td style="text-align:right">70.00%</td>
+</tr>
+<tr>
+<td><code>detail/Legacy.cpp</code></td>
+<td style="text-align:right">97.01%</td>
+<td style="text-align:right">72.86%</td>
+</tr>
+<tr>
+<td><code>detail/Messaging.cpp</code></td>
+<td style="text-align:right">93.41%</td>
+<td style="text-align:right">68.75%</td>
+</tr>
+<tr>
+<td><code>detail/PeerKey.cpp</code></td>
+<td style="text-align:right">100.00%</td>
+<td style="text-align:right">92.59%</td>
+</tr>
+<tr>
+<td><code>detail/PeerKey.h</code></td>
+<td style="text-align:right">100.00%</td>
+<td style="text-align:right">-</td>
+</tr>
+<tr>
+<td><code>detail/Platform.cpp</code></td>
+<td style="text-align:right">92.77%</td>
+<td style="text-align:right">57.41%</td>
+</tr>
+<tr>
+<td><code>detail/Platform.h</code></td>
+<td style="text-align:right">100.00%</td>
+<td style="text-align:right">-</td>
+</tr>
+<tr>
+<td><code>detail/Publish.cpp</code></td>
+<td style="text-align:right">88.27%</td>
+<td style="text-align:right">72.76%</td>
+</tr>
+<tr>
+<td><code>detail/Relay.cpp</code></td>
+<td style="text-align:right">90.52%</td>
+<td style="text-align:right">76.24%</td>
+</tr>
+<tr>
+<td><code>detail/State.h</code></td>
+<td style="text-align:right">100.00%</td>
+<td style="text-align:right">93.75%</td>
+</tr>
+<tr>
+<td><code>detail/Wire.cpp</code></td>
+<td style="text-align:right">92.58%</td>
+<td style="text-align:right">80.12%</td>
+</tr>
+<tr>
+<td><code>detail/Wire.h</code></td>
+<td style="text-align:right">100.00%</td>
+<td style="text-align:right">-</td>
+</tr>
+<tr>
+<td><code>detail/chacha/chacha20.cpp</code></td>
+<td style="text-align:right">96.83%</td>
+<td style="text-align:right">77.78%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="review-regressions">Review regressions</h2>
+<p>The numbers below correspond to the findings in the original review. Test names refer to a full source checkout.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Regression check or removed path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1, 6. Credentials and secret logging</td>
+<td>Blank public example configuration, ZIP configuration checks and filtered serial capture. The old logging and AES paths were removed.</td>
+</tr>
+<tr>
+<td>2, 3. Relay bounds and targeted sends</td>
+<td><code>unit</code> rejects excess primaries. <code>relay_simulation</code> checks peak sockets, target identity, wrong-source receipts and temporary inbox routing.</td>
+</tr>
+<tr>
+<td>4, 5. Decoding and event trust</td>
+<td><code>unit</code> covers canonical IDs, signature, author and recipient checks, published NIP-44 vectors and legacy padding sizes. <code>local_wss</code> tests independent clients and malformed encrypted input.</td>
+</tr>
+<tr>
+<td>7, 8, 9. Queue corruption, polling and delivery</td>
+<td>The fixed string queue and blocking broadcasts were removed. <code>relay_simulation</code> checks short writes, retries, cancellation before and after writing, retention and distinct relay outcomes. Device traces show polling gaps.</td>
+</tr>
+<tr>
+<td>10, 11. Dispatch and subscriptions</td>
+<td><code>relay_simulation</code> checks duplicate scope, authentication challenge replacement, catch-up, live-only gaps, cancellation and backup promotion.</td>
+</tr>
+<tr>
+<td>12, 13. Framing and transport trust</td>
+<td><code>unit</code> covers continuation order, repeated pings, exact frame lengths, splits and pool exhaustion during growth. <code>local_wss</code> rejects the wrong hostname and root and uses a query path.</td>
+</tr>
+<tr>
+<td>14, 15, 16. Parsing, copies and filters</td>
+<td><code>unit</code> checks truncation, malformed Unicode, escaping and allocation failure. <code>scripted_recovery</code> exercises the portable scheduler and bounded memory. Filters are copied.</td>
+</tr>
+<tr>
+<td>17, 18. Sketches and public API</td>
+<td>The sketch matrix builds nine examples on the S3 and eight on standard with both toolchains. The ZIP smoke test builds ReadNote in isolation. Doxygen reads the public header.</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+<div class="next-links"><a href="testing.html">← Testing</a><a href="dependencies.html">Dependencies →</a></div>
+</main>
+<aside aria-label="Page contents"><h2>On this page</h2><a class="h2" href="#six-hour-hardware-results">Six-hour hardware results</a><a class="h3" href="#memory-during-the-run">Memory during the run</a><a class="h3" href="#timing-and-build-identification">Timing and build identification</a><a class="h2" href="#other-checks">Other checks</a><a class="h2" href="#s3-relay-disconnects">S3 relay disconnects</a><a class="h3" href="#follow-up-on-the-lilygo">Follow-up on the LilyGo</a><a class="h2" href="#current-candidate-preflight">Current candidate preflight</a><a class="h2" href="#first-preflight-with-reusable-tls-buffers">First preflight with reusable TLS buffers</a><a class="h2" href="#earlier-preflight-with-compact-encoding">Earlier preflight with compact encoding</a><a class="h3" href="#repeat-peer-measurements">Repeat-peer measurements</a><a class="h2" href="#earlier-preflight-after-the-reconnect-fix">Earlier preflight after the reconnect fix</a><a class="h2" href="#initial-short-trials-on-both-boards">Initial short trials on both boards</a><a class="h3" href="#timed-recovery-check">Timed recovery check</a><a class="h3" href="#interrupted-qualification-attempt">Interrupted qualification attempt</a><a class="h3" href="#recovery-delay-after-repeated-inbox-switches">Recovery delay after repeated inbox switches</a><a class="h3" href="#delayed-public-acknowledgement">Delayed public acknowledgement</a><a class="h3" href="#network-timing-and-simultaneous-traffic">Network timing and simultaneous traffic</a><a class="h3" href="#standard-board-private-message-sizing">Standard-board private message sizing</a><a class="h3" href="#s3-timeout-during-continuous-traffic">S3 timeout during continuous traffic</a><a class="h3" href="#fragmentation-on-the-standard-esp32">Fragmentation on the standard ESP32</a><a class="h3" href="#wireless-interruption-and-repeated-sizing-check">Wireless interruption and repeated sizing check</a><a class="h2" href="#earlier-development-trials">Earlier development trials</a><a class="h2" href="#desktop-simulation">Desktop simulation</a><a class="h3" href="#native-coverage-by-source">Native coverage by source</a><a class="h2" href="#review-regressions">Review regressions</a></aside>
+</div>
+<dialog id="search" aria-label="Search documentation">
+<form method="dialog"><label for="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"/></svg></label><input type="search" id="query" placeholder="Search guides and examples" aria-label="Search terms" autocomplete="off"><button>Esc</button></form>
+<div id="matches" aria-live="polite"></div>
+</dialog>
+</body>
+</html>

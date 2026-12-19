@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project ideas · Arduino Nostr</title>
+<meta name="description" content="Build a relay monitor, an AMOLED desk display or a two-board telemetry link.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="alternate" type="text/markdown" href="projects.md">
+<link rel="describedby" href="llms.txt">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="search-index.js"></script>
+<script defer src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="bar">
+<button id="menu" class="square" aria-controls="nav" aria-expanded="false" aria-label="Navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34">Arduino Nostr</a>
+<span class="version">2.0.0-beta.1</span>
+<button id="find" aria-label="Search documentation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+<a class="repo" href="https://github.com/lnbits/arduino-nostr" aria-label="Arduino Nostr on GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21v-3c-3 1-4-1-4-1l-1-2m5 6v-4c0-1 .2-1.5.7-2C5 15 2 14 2 9a5 5 0 0 1 1.5-3.7C3 4 3.2 3 3.6 2c1.2 0 2.8.8 4 1.6a15 15 0 0 1 8.8 0C17.6 2.8 19 2 20.4 2c.4 1 .5 2 0 3.3A5 5 0 0 1 22 9c0 5-3 6-6.7 6 .5.5.7 1.1.7 2v4"/></svg><span>GitHub</span></a>
+<button id="theme" class="square" aria-label="Switch theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/></svg></button>
+</div></header>
+<div class="layout">
+<nav id="nav" aria-label="Documentation"><h2>Guides</h2><a href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg>Get started</a><a href="projects.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Project ideas</a><a href="examples.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>Example sketches</a><a href="migration.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17l-5-5M21 17H4l5 5"/></svg>Upgrade from 0.2</a><h2>Reference</h2><a href="api.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H7v6l-3 3 3 3v6h2M15 3h2v6l3 3-3 3v6h-2"/></svg>API reference</a><a href="testing.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8m-6 0v7L4 20h16l-6-10V3M8 14h8"/></svg>Testing</a><a href="results.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16V9m6 7V3m6 13v-5"/></svg>Hardware results</a><a href="dependencies.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>Dependencies</a><h2>LLM files</h2><a href="llms.txt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/></svg>llms.txt</a><a href="llms-full.txt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/></svg>llms-full.txt</a></nav>
+<main id="content">
+<div class="section-line"><span>Guides</span><a href="projects.md"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/></svg> Markdown</a></div>
+<article><h1 id="project-ideas">Project ideas</h1>
+<p>Choose a project by what you want to observe. All three use the same client loop. Start with a read-only project to check Wi-Fi and relay access before adding a key.</p>
+<h2 id="monitor-two-relays">Monitor two relays</h2>
+<p>Use <a href="examples.html#subscriberequest">SubscribeRequest</a> on a standard ESP32 to watch a feed from two places. The sketch configures two active relays and an explicit backup.</p>
+<ol>
+<li>Set Wi-Fi credentials in a private copy. Choose three distinct WSS URLs. No private key is needed.</li>
+<li>Set <code>notes.author</code> to a test publisher’s 64-character hex public key. Open Serial Monitor at 115200 baud.</li>
+<li>Send one note from that publisher to both active relays. The callback should print one preview. The duplicate count should rise when the second copy arrives.</li>
+<li>If you control a test relay, stop one primary. Watch for a disconnect, a backup connection and live updates. A catch-up request cannot recover events the replacement relay never received.</li>
+</ol>
+<p>For a notification light, set a flag inside <code>onNote</code> and update the LED from <code>loop()</code>. Choose a GPIO appropriate for your board. Avoid delays in the callback.</p>
+<h2 id="build-a-desk-display">Build a desk display</h2>
+<p><a href="examples.html#lilygotdisplay">LilyGoTDisplay</a> shows activity without needing a computer. Use the 1.91 inch T-Display-S3 AMOLED Touch with OPI PSRAM enabled.</p>
+<ol>
+<li>Install GFX Library for Arduino 1.4.7. Select LilyGo T-Display-S3 and enable USB CDC on boot. The PlatformIO display project supplies the display dependency and board settings.</li>
+<li>Add Wi-Fi credentials and upload. The Nostr page shows connected relays, verified events, the latest author prefix and the reserved pool.</li>
+<li>Tap for free heap, PSRAM, uptime and Wi-Fi strength. A reading of −50 dBm indicates a stronger signal than −80 dBm. An offline label means the station has no connection.</li>
+<li>To show one person's activity, set an author filter before subscribing. Copy short fields into your own buffer during the callback and draw from the main loop.</li>
+</ol>
+<p>The display and telemetry sketches retry Wi-Fi every 30 seconds if the board loses its network after setup. The Nostr client independently reconnects relay sockets as the network returns.</p>
+<p>The public sketch needs no key. The separate <a href="testing.html#controlled-board-lab">hardware lab</a> uses a private relay and shows additional counters.</p>
+<h2 id="send-telemetry-between-esp32s">Send telemetry between ESP32s</h2>
+<p><a href="examples.html#devicetelemetry">DeviceTelemetry</a> works with two standard boards, two S3s or one of each. It reports uptime, Wi-Fi strength and free heap without an external sensor. The same sketch runs at both ends.</p>
+<p>If you have no boards connected, <a href="testing.html#try-telemetry-without-boards">run both ends on a computer</a> using the local test relay.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Board A</th>
+<th>Board B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>testSecretHex</code></td>
+<td>A's disposable private key</td>
+<td>B's different disposable private key</td>
+</tr>
+<tr>
+<td><code>peerHex</code></td>
+<td>B's public key</td>
+<td>A's public key</td>
+</tr>
+<tr>
+<td><code>relay</code></td>
+<td>Same trusted WSS relay</td>
+<td>Same trusted WSS relay</td>
+</tr>
+<tr>
+<td><code>reportIntervalMs</code></td>
+<td>0 for manual, 60000 for every minute</td>
+<td>0 to receive and send manually</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li>Use a test relay that accepts the pair's application-defined kind 24981. Set the Wi-Fi credentials, relay and local secret in each copy. Leave <code>peerHex</code> empty for the first upload. Each board prints its public key.</li>
+<li>Exchange only the public keys. Set <code>peerHex</code>, upload again and wait for both serial monitors to show a connection.</li>
+<li>Press <strong>T</strong> on A. A should log the relay response. B should print a line similar to <code>Peer ab12cd34  uptime=48s rssi=-54dBm heap=82144B</code>. Check B to confirm delivery.</li>
+<li>Set A's interval to <code>60000</code> to send one reading per minute. Replace the text assembled in <code>sendReading()</code> with your sensor value. Keep the peer key object alive between sends to reuse the conversation key.</li>
+</ol>
+<p>The sender encrypts a reading with NIP-44, includes the recipient's public key in a <code>p</code> tag and signs the event. The receiver selects the expected author and recipient, verifies the event and authenticates the payload. Keys, tags and timestamps are visible to the relay. The sketch intentionally displays data only. Do not execute received text as commands.</p>
+<p>This is a live stream. <a href="https://github.com/nostr-protocol/nips/blob/master/01.md">NIP-01</a> puts kind 24981 in the ephemeral range. Relay policies vary and the receiver must be online. If A reports acceptance but B stays quiet, check the public keys, the relay policy and both clocks. Try <strong>T</strong> again after B connects.</p>
+<h3 id="leave-the-sensor-running">Leave the sensor running</h3>
+<ul>
+<li>Call <code>nostr.loop()</code> on every pass. Schedule sampling with <code>millis()</code> so a sensor read does not block relay traffic.</li>
+<li>Keep the next sample independent of the previous result. <code>DeliveryUnknown</code> means the previous reading may have arrived. The example waits for the next sample and skips a send if one is still pending.</li>
+<li>Track the time of the last verified reading on the receiver. Mark an old value as stale, even if a relay is connected. After an outage the next periodic reading can take a full sample interval.</li>
+<li>Test a restart of the access point with both devices running. Check that both resume sending and receiving. Also boot with Wi-Fi unavailable. This sketch retries Wi-Fi every 30 seconds and waits for network time before starting the relay client.</li>
+</ul>
+<p>Wi-Fi signal strength describes the link to the access point. Even a strong signal can coincide with an unreachable relay. Use the <a href="testing.html#simulate-a-short-internet-outage">internet interruption tests</a> to compare a refused connection with a connected relay that stops replying.</p>
+<p>The <a href="testing.html#try-telemetry-without-boards">desktop recovery test</a> shows what the sender and receiver print when the relay delivers an event and disconnects before acknowledging it.</p>
+</article>
+<div class="next-links"><a href="index.html">← Get started</a><a href="examples.html">Example sketches →</a></div>
+</main>
+<aside aria-label="Page contents"><h2>On this page</h2><a class="h2" href="#monitor-two-relays">Monitor two relays</a><a class="h2" href="#build-a-desk-display">Build a desk display</a><a class="h2" href="#send-telemetry-between-esp32s">Send telemetry between ESP32s</a><a class="h3" href="#leave-the-sensor-running">Leave the sensor running</a></aside>
+</div>
+<dialog id="search" aria-label="Search documentation">
+<form method="dialog"><label for="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"/></svg></label><input type="search" id="query" placeholder="Search guides and examples" aria-label="Search terms" autocomplete="off"><button>Esc</button></form>
+<div id="matches" aria-live="polite"></div>
+</dialog>
+</body>
+</html>

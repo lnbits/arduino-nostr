@@ -1,0 +1,1 @@
+{"name":"nostr-lab","private":true,"type":"module","dependencies":{"nostr-tools":"2.26.1","ws":"8.23.4"}}

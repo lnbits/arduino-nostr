@@ -1,2 +1,17 @@
 docs/html
 docs/xml_output
+
+.local/
+.pio/
+build*/
+**/__pycache__/
+*.pem
+*.key
+*.profraw
+*.profdata
+**/secrets.h
+node_modules/
+gh-pages/downloads/
+!gh-pages/llms-full.txt
+output/playwright/
+.playwright-cli/

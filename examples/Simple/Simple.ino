@@ -1,106 +1,71 @@
-#include <Arduino.h>
-#include "WiFiClientSecure.h"
-#include "time.h"
-#include <NostrEvent.h>
-#include <NostrRelayManager.h>
-#include <vector>
+#include <WiFi.h>
+#include <Nostr.h>
+#include <time.h>
+SET_LOOP_TASK_STACK_SIZE(16384);
 
-const char* ssid     = "<SSIDHERE>"; // wifi SSID here
-const char* password = "<PASSWORDHERE>"; // wifi password here
+// Use a local copy of this sketch for credentials. Keep it out of version control.
+const char *ssid = "";
+const char *password = "";
+const char *relay = "wss://relay.damus.io";
+Nostr::Client nostr;
 
-NostrEvent nostr;
-NostrRelayManager nostrRelayManager;
-NostrQueueProcessor nostrQueue;
+// Use only a disposable test identity. Do not print the private key.
+Nostr::Key key;
+const char *testSecretHex = "";
 
-bool hasSentEvent = false;
-
-// NTP server to request epoch time
-const char* ntpServer = "pool.ntp.org";
-const long  gmtOffset_sec = 0;
-const int   daylightOffset_sec = 3600;
-
-char const *nsecHex = "<SENDER PRIVATE KEY IN HEX FORMAT>"; // sender private key in hex e.g. bdd19cecdXXXXXXXXXXXXXXXXXXXXXXXXXX
-char const *npubHex = "<SENDER PUBLIC KEY IN HEX FORMAT>"; // sender public key in hex e.g. d0bfc94bd4324f7df2a7601c4177209828047c4d3904d64009a3c67fb5d5e7ca
-// BC
-char const *testRecipientPubKeyHex = "<RECIPIENT PUB KEY IN HEX FORMAT>"; // e.g. // sender public key 683211bd155c7b764e4b99ba263a151d81209be7a566a2bb1971dc1bbd3b715e
-
-unsigned long getUnixTimestamp() {
-  time_t now;
-  struct tm timeinfo;
-  if(!getLocalTime(&timeinfo)){
-    Serial.println("Failed to obtain time");
-    return 0;
-  } else {
-    Serial.println("Got timestamp of " + String(now));
-  }
-  time(&now);
-  return now;
+void onResult(const char *url, const char *id, Nostr::Delivery status,
+              const char *reason, Nostr::Copy copy) {
+  Serial.printf("Relay %s event %.8s outcome %u copy %u\n",
+                url, id, unsigned(status), unsigned(copy));
 }
 
-void okEvent(const std::string& key, const char* payload) {
-    Serial.println("OK event");
-    Serial.println("payload is: ");
-    Serial.println(payload);
+void onNote(const Nostr::Event &event, const char *url) {
+  Serial.printf("%s  %.8s  %.100s\n", url, event.pubkey, event.content);
 }
 
-void nip01Event(const std::string& key, const char* payload) {
-    Serial.println("NIP01 event");
-    Serial.println("payload is: ");
-    Serial.println(payload);
-}
-
-void nip04Event(const std::string& key, const char* payload) {
-    Serial.println("NIP04 event");
-    String dmMessage = nostr.decryptDm(nsecHex, payload);
-    Serial.println("message is: ");
-    Serial.println(dmMessage);
+void onError(Nostr::Error error, const char *url) {
+  Serial.printf("Relay %s reported code %u\n", url, unsigned(error));
 }
 
 void setup() {
   Serial.begin(115200);
-  
-  WiFi.begin(ssid, password);
-
-  while (WiFi.status() != WL_CONNECTED) {
-      delay(500);
-      Serial.print(".");
+  if (!*ssid) {
+    Serial.println("Set the Wi-Fi network in your local sketch.");
+    return;
   }
-  Serial.println("");
-  Serial.println("WiFi connected");
-  Serial.println("IP address: ");
-  Serial.println(WiFi.localIP());
-
-  configTime(gmtOffset_sec, daylightOffset_sec, ntpServer);
-
-  long timestamp = getUnixTimestamp();
-
-  std::vector<String> relays = {
-    "relay.damus.io",
-    "nostr.mom",
-    "relay.nostr.bg"
-  };
-
-  nostr.setLogging(false);
-  nostrRelayManager.setRelays(relays);
-  nostrRelayManager.setMinRelaysAndTimeout(2,10000);
-
-  // Set some event specific callbacks here
-  nostrRelayManager.setEventCallback("ok", okEvent);
-  nostrRelayManager.setEventCallback(1, nip01Event);
-  nostrRelayManager.setEventCallback(4, nip04Event);
-
-  nostrRelayManager.connect();
-
-  // Send a basic note
-  String noteString = nostr.getNote(nsecHex, npubHex, timestamp, "Running NIP01!");
-  nostrRelayManager.enqueueMessage(noteString.c_str());
-
-  // send an encrypted dm to the defined npub
-  String subscriptionString = nostr.getEncryptedDm(nsecHex, npubHex, testRecipientPubKeyHex, timestamp, "Running NIP04!");
-  nostrRelayManager.enqueueMessage(subscriptionString.c_str());
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(ssid, password);
+  const uint32_t start = millis();
+  while (WiFi.status() != WL_CONNECTED && millis() - start < 20000) delay(50);
+  if (WiFi.status() != WL_CONNECTED) {
+    Serial.println("Wi-Fi failed. Check the network and reset.");
+    return;
+  }
+  configTime(0, 0, "pool.ntp.org");
+  while (time(nullptr) < 1700000000 && millis() - start < 40000) delay(50);
+  if (time(nullptr) < 1700000000) {
+    Serial.println("Clock sync failed. TLS needs the correct date.");
+    return;
+  }
+  if (!nostr.begin(relay)) {
+    Serial.println("Check relay URL and memory.");
+    return;
+  }
+  nostr.onError(onError);
+  Nostr::Filter notes(Nostr::Kinds::TextNote);
+  notes.limit = 1;
+  if (!nostr.subscribe(notes, onNote)) Serial.println("Subscription failed.");
+  // Reading works without a key. Publishing requires both a key and a command.
+  if (*testSecretHex && key.load(testSecretHex) && nostr.identity(key)) {
+    nostr.onDelivery(onResult);
+    Serial.println("Type P to publish one public test note.");
+  }
 }
 
 void loop() {
-  nostrRelayManager.loop();
-  nostrRelayManager.broadcastEvents();
+  nostr.loop();
+  if (Serial.read() == 'P' && !nostr.publishNote("Hello from Arduino")) {
+    Serial.println("Check key, clock and pending publish.");
+  }
+  delay(1);
 }

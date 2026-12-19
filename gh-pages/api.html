@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API reference · Arduino Nostr</title>
+<meta name="description" content="Client lifecycle, memory budgets, subscriptions, delivery, encryption and diagnostics.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="alternate" type="text/markdown" href="api.md">
+<link rel="describedby" href="llms.txt">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="search-index.js"></script>
+<script defer src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="bar">
+<button id="menu" class="square" aria-controls="nav" aria-expanded="false" aria-label="Navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34">Arduino Nostr</a>
+<span class="version">2.0.0-beta.1</span>
+<button id="find" aria-label="Search documentation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"/></svg><span>Search docs</span><kbd>/</kbd></button>
+<a class="repo" href="https://github.com/lnbits/arduino-nostr" aria-label="Arduino Nostr on GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21v-3c-3 1-4-1-4-1l-1-2m5 6v-4c0-1 .2-1.5.7-2C5 15 2 14 2 9a5 5 0 0 1 1.5-3.7C3 4 3.2 3 3.6 2c1.2 0 2.8.8 4 1.6a15 15 0 0 1 8.8 0C17.6 2.8 19 2 20.4 2c.4 1 .5 2 0 3.3A5 5 0 0 1 22 9c0 5-3 6-6.7 6 .5.5.7 1.1.7 2v4"/></svg><span>GitHub</span></a>
+<button id="theme" class="square" aria-label="Switch theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/></svg></button>
+</div></header>
+<div class="layout">
+<nav id="nav" aria-label="Documentation"><h2>Guides</h2><a href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg>Get started</a><a href="projects.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Project ideas</a><a href="examples.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>Example sketches</a><a href="migration.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17l-5-5M21 17H4l5 5"/></svg>Upgrade from 0.2</a><h2>Reference</h2><a href="api.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H7v6l-3 3 3 3v6h2M15 3h2v6l3 3-3 3v6h-2"/></svg>API reference</a><a href="testing.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8m-6 0v7L4 20h16l-6-10V3M8 14h8"/></svg>Testing</a><a href="results.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16V9m6 7V3m6 13v-5"/></svg>Hardware results</a><a href="dependencies.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>Dependencies</a><h2>LLM files</h2><a href="llms.txt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/></svg>llms.txt</a><a href="llms-full.txt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/></svg>llms-full.txt</a></nav>
+<main id="content">
+<div class="section-line"><span>Reference</span><a href="api.md"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/></svg> Markdown</a></div>
+<article><h1 id="arduino-nostr-api">Arduino Nostr API</h1>
+<p><a href="index.html">Start with a sketch</a> · <a href="api.html#public-header">Public header</a> · <a href="migration.html">Migration</a> · <a href="testing.html">Testing</a></p>
+<h2 id="client-lifecycle">Client lifecycle</h2>
+<p>Declare a long-lived <code>Nostr::Client</code>. Connect to Wi-Fi, set the clock and call <code>begin</code> once. It returns false for a bad configuration, missing PSRAM or unavailable receive storage. Register callbacks after a successful start. Call <code>loop()</code> frequently from the same task. Keep delays, network calls and slow display updates out of event handlers.</p>
+<p><code>loop()</code> rotates through active connections. Each visit can read at most four 1,024-byte chunks and advance one partial write. DNS resolution, TLS computation and event verification can still take time. Avoid assuming a fixed loop deadline. <code>cancel()</code> settles outstanding publishes and restores an inbox slot. <code>end()</code> closes sockets and discards local state. Call both from outside callbacks.</p>
+<h3 id="lifetimes">Lifetimes</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Owner and lifetime</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relay URLs and filters</td>
+<td>Copied by <code>begin</code> and <code>subscribe</code>. Safe to create in <code>setup</code>.</td>
+</tr>
+<tr>
+<td>Callback arguments, tags and relay reasons</td>
+<td>Borrowed until the callback returns. Copy only the data the application needs.</td>
+</tr>
+<tr>
+<td>Identity</td>
+<td><code>identity(key)</code> borrows one <code>Nostr::Key</code>. Keep it alive and unchanged through <code>end</code>. Generate keys only after Wi-Fi has initialized the ESP32 random source.</td>
+</tr>
+<tr>
+<td>Custom certificate</td>
+<td><code>Config::caCertificate</code> borrows a NUL-terminated root PEM for the client lifetime. The default uses platform trust roots.</td>
+</tr>
+<tr>
+<td><code>Nostr::Text</code></td>
+<td>Move-only buffer. Check operation results before reading <code>c_str()</code>. Use separate input and output objects. <code>reset()</code> and destruction wipe the owned buffer.</td>
+</tr>
+<tr>
+<td>Stats</td>
+<td><code>stats()</code> returns a reference. Copy it before <code>end</code> to preserve readings.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="relay-pool-and-wire-limits">Relay pool and wire limits</h2>
+<p>Use a <code>RelayPool</code> when monitoring several relays. Check the boolean from every <code>primary</code> and <code>backup</code> call. URLs are exact, case-sensitive strings up to 192 bytes. Use <code>wss://</code> with a DNS name or IPv4 address, optional port and optional path and query. Userinfo, fragments, IPv6 literals, plaintext connections and compression are unsupported. The TLS adapter verifies the peer. A failed handshake never triggers a plaintext fallback.</p>
+<p>The pool accepts up to three distinct primaries and three distinct backups. The client checks the selected profile before opening any sockets. Standbys are inactive until failure. A replacement restores that slot's subscriptions and starts with fresh framing and authentication state. Other relays keep their subscriptions. An active backup stays until failure or a new configuration.</p>
+<p><code>Config::maxMessage</code> counts UTF-8 bytes of the complete Nostr message, excluding WebSocket headers. Its configurable range is 512 to 262,144. Only the default sizes are targets for board qualification. <code>timeoutMs</code> defaults to 15,000 and accepts 1,000 through 120,000. Handshake, partial receive, write, history and confirmation deadlines are checked per connection. Time spent in blocked sketch code still counts.</p>
+<p>Standard allocates two relay slots. PSRAM allocates two slots for a single primary or three slots for two or three primaries. A spare can handle a temporary inbox. The standard pool reserves one full buffer. PSRAM reserves three. Both have small per-slot storage so control traffic and short messages can proceed. The receiver checks the announced frame length and accumulated length before copying. It drains an oversized or unfunded message to the final frame, reports one drop and keeps processing other connections. Invalid WebSocket framing or a stalled partial message can reconnect the affected relay.</p>
+<p>Reservations happen once at <code>begin()</code>. Each buffer needs the configured maximum plus one terminator. For example, choosing the PSRAM profile with <code>maxMessage = 16384</code> explicitly requests 49,155 bytes of external RAM, even with one primary. Default PSRAM requests 98,307 bytes. A failed reservation releases the partial pool and returns false. Standard uses the default heap and requests 8,193 bytes at its default size. Allocator overhead, the 512-byte short buffers, client state, temporary payloads and the TLS stack are additional. A board's total free PSRAM is also affected by the display and framework. Reserved buffers are reused and released at <code>end()</code>.</p>
+<p>On ESP32, Mbed TLS allocates record buffers when a slot first connects. A monitoring slot keeps those buffers across disconnects, including backup and inbox switches. Each new connection starts a new TLS handshake with its own hostname. Set the clock before connecting. A temporary inbox in an otherwise unused slot releases its buffers after the send. <code>end()</code> releases all slots and the client's trust configuration. Expect some internal RAM to remain allocated while reconnecting. Check the largest free block as well as the total free heap.</p>
+<h2 id="subscriptions">Subscriptions</h2>
+<p>Each <code>Filter</code> selects one numeric kind from 0 through 65535. Optional constraints include a full lowercase hexadecimal <code>author</code> or <code>id</code>, one letter <code>tag</code> with a <code>tagValue</code> up to 192 bytes, and inclusive <code>since</code> and <code>until</code> times in Unix seconds. The default tag is <code>p</code>. The client verifies the event ID, BIP-340 signature and local filter before delivery. A verified signature does not make untrusted text safe to interpret as a device command.</p>
+<p><code>subscribe</code> returns a nonzero handle or zero on failure. Six concurrent subscriptions are available, including one for <code>listenDirect</code> and two temporary inbox discovery requests. Call <code>unsubscribe(handle)</code> to stop a public subscription. Put unrelated filters in separate subscriptions.</p>
+<ul>
+<li>The initial <code>limit</code> is 10 per relay. Zero means live only.</li>
+<li>A subscription remembers its last 16 verified event IDs across the pool. Set <code>deduplicate = false</code> to receive every verified copy. Replays can reappear after eviction or restart.</li>
+<li>Recovery keeps a timestamp per subscription and relay slot, ignores future timestamps for cursor advancement and overlaps two seconds. A replacement inherits the failed slot's gap. A DM subscription overlaps two days because gift-wrap timestamps are randomized.</li>
+<li><code>recoveryLimit</code> overrides the original history limit only on recovery. With <code>limit = 1</code> and <code>recoveryLimit = 3</code> a reconnect requests up to three events. Live-only stays live-only. The catch-up phase also caps local processing at 128 events or eight message budgets.</li>
+<li>Recovery is best effort. A relay can have missing history. A limit, a lost message or a timeout can leave a gap. A live-only feed can lose events during an inbox switch.</li>
+</ul>
+<p>The decoder accepts the seven standard signed event fields, up to 64 nonempty tag arrays and 256 total tag fields plus terminators. It rejects duplicate or unknown event members, invalid UTF-8, embedded NUL, trailing data and out-of-range numbers. Tags are null-terminated arrays of null-terminated fields. See <a href="examples.html#encryptedevent">EncryptedEvent</a>.</p>
+<h2 id="publishing">Publishing</h2>
+<p>Use <code>publishNote</code> after attaching an identity, or <code>signEvent</code> and <code>publish</code> for an application-defined kind. Reserve ten bytes for the publish envelope. A non-null URL targets only that active relay. A false return means the job was not queued. Check for a valid identity and clock, an unoccupied job, an active target, a valid signature and enough space.</p>
+<p>Validation uses the outgoing frame as temporary parsing space, then restores the original signed JSON. One immutable message is shared across destinations. The default is zero retries. An explicit budget of one to three retries applies to uncertain delivery only. All attempts use the same event ID. The application receives the final result for each destination. After the last write, only outstanding retry budgets retain the signed body. Check <code>pendingResults</code> for outstanding relay receipts even when <code>liveTx</code> has fallen to zero. A relay's optional <a href="https://github.com/nostr-protocol/nips/blob/master/01.md">NIP-01</a> string parameter is accepted on OK and CLOSED. The result callback receives the reason string. A rejection never triggers an automatic resend.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Accepted</code></td>
+<td>The relay returned a positive OK, possibly for a duplicate.</td>
+</tr>
+<tr>
+<td><code>Rejected</code></td>
+<td>The relay returned a negative OK and a reason.</td>
+</tr>
+<tr>
+<td><code>NotSent</code></td>
+<td>No attempt started.</td>
+</tr>
+<tr>
+<td><code>DeliveryUnknown</code></td>
+<td>A write could have started and confirmation was lost.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A relay's acceptance does not confirm that a recipient read a message. Control replies do not invoke event callbacks.</p>
+<h2 id="encryption-and-authentication">Encryption and authentication</h2>
+<p><a href="examples.html#relayauth">RelayAuth</a> authorizes one exact URL and public key. By default no authentication event is signed. Calling <code>allowAuth</code> reveals that public identity only when a challenge arrives from the approved URL. Permissions survive reconnects until <code>end</code> and cannot transfer between relay slots. Up to six pairs for the attached identity can be approved.</p>
+<p><a href="https://github.com/nostr-protocol/nips/blob/master/44.md">NIP-44 v2</a> encrypts application payloads. Sign the containing event. Verify the signer and intended recipient before accepting plaintext. <code>Nip44::decrypt</code> is a low-level payload helper and cannot verify an event by itself.</p>
+<p><a href="https://github.com/nostr-protocol/nips/blob/master/17.md">NIP-17</a> text messages use a kind 14 unsigned rumor, kind 13 signed seal and kind 1059 <a href="https://github.com/nostr-protocol/nips/blob/master/59.md">gift wrap</a>. <code>listenDirect</code> checks the outer signature and recipient, validates the seal, compares its signer to the rumor author and checks the rumor ID. Deduplication uses the inner ID. The callback gets the inner timestamp.</p>
+<p><code>sendDirectMessage</code> asks monitored relays for the recipient and sender's signed kind 10050 lists. This version chooses the first usable WSS URL in each selected list. It first reuses an active URL, then a free slot, then a temporary pause of a nonbusy relay. It restores monitoring after the attempt. Without a recipient inbox the send fails. Sender-copy failure is separate. A discovered address never authorizes authentication. The initial implementation handles one-to-one text. It does not publish inbox lists, transfer files or provide group chat.</p>
+<p>The deprecated NIP-04 module requires an explicit build flag. It never serves as a fallback. See <a href="migration.html">migration</a>.</p>
+<h3 id="repeated-exchanges-with-a-peer">Repeated exchanges with a peer</h3>
+<p>Reuse the same <code>Nostr::Key</code> object across sensor reports. Its default two slots can hold the recipient and your own sender copy for NIP-17. A successful NIP-44 exchange saves the derived conversation key. Each new encryption still generates a random nonce and derives new message keys. NIP-17 skips the cache for one-time outer gift wraps. If you explicitly build and use NIP-04, it stores the AES shared key in a separate slot. Direct calls to <code>sharedSecret()</code> always compute the result.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>key.setPeerCacheSize(1)</code></td>
+<td>Keep one entry for a single NIP-44 peer. The accepted range is 0–8. A change wipes existing entries. An invalid size returns false and leaves the setting unchanged.</td>
+</tr>
+<tr>
+<td><code>key.setPeerCacheSize(0)</code></td>
+<td>Wipe the cache, release its memory and disable caching for this key.</td>
+</tr>
+<tr>
+<td><code>key.clearPeerCache()</code></td>
+<td>Wipe and release all entries immediately. The next successful operation can populate the cache again.</td>
+</tr>
+<tr>
+<td><code>key.prunePeerCache()</code></td>
+<td>Remove entries idle for at least five minutes. Call this in the sketch loop when using the payload helpers on their own.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first successful exchange allocates the configured capacity in internal RAM. Each entry took 80 bytes on the tested ESP32 builds. If allocation fails, the operation still succeeds and the next use can derive the key again. Entries are local to one identity object and distinguish both the peer and protocol. A new entry replaces the least recently used one. Failed NIP-44 authentication cannot refresh or replace an entry.</p>
+<p>An attached client checks expiry in <code>loop()</code>. Standalone crypto also checks before lookup. With no polling or eligible operations, idle keys remain in RAM until the next check. Explicit <code>client.end()</code>, reloading or generating a key, and key destruction clear the cache. Use <code>clearPeerCache()</code> when revoking access or putting a device to sleep. Use the key from one task at a time. Never log cached keys.</p>
+<h2 id="diagnostics">Diagnostics</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">Error number</th>
+<th>Name</th>
+<th>Suggested check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0–3</td>
+<td>Configuration, Allocation, Oversize, PoolFull</td>
+<td>Check settings, free blocks and the encoded byte limit.</td>
+</tr>
+<tr>
+<td style="text-align:right">4–7</td>
+<td>Timeout, Protocol, InvalidEvent, Disconnected</td>
+<td>Check Wi-Fi, service frequency, relay behavior, time and trust roots.</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td>Gap</td>
+<td>Review history and the recovery limit.</td>
+</tr>
+<tr>
+<td style="text-align:right">9–10</td>
+<td>AuthRequired, AuthDenied</td>
+<td>Verify relay and identity before approving anything.</td>
+</tr>
+<tr>
+<td style="text-align:right">11–14</td>
+<td>InboxUnavailable, Busy, Crypto, Closed</td>
+<td>Check the inbox list, pending operations, key and relay policy.</td>
+</tr>
+<tr>
+<td style="text-align:right">15</td>
+<td>Notice</td>
+<td>The relay sent an informational response.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>liveRx</code> and <code>peakRx</code> count payload bytes in assembly, <code>reservedRx</code> counts full receive buffers, and <code>liveTx</code> and <code>peakTx</code> track retained publish payloads. TLS records, parser state, sketch allocations and temporary crypto memory are separate. Check board heap and stack telemetry as well.</p>
+<h2 id="public-header">Public header</h2><details><summary>View Nostr.h</summary><div class="code"><div><span>Nostr.h</span><button class="copy">Copy</button></div><pre tabindex="0"><code><span class="cp">#pragma once</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stddef.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdint.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
+
+<span class="cm">/** @file Nostr.h</span>
+<span class="cm"> * Portable event, relay and messaging API. Call the client from one loop or task.</span>
+<span class="cm"> * All network callbacks run inside Client::loop(). Copy borrowed text before returning.</span>
+<span class="cm"> */</span>
+<span class="k">namespace</span><span class="w"> </span><span class="nn">Nostr</span><span class="w"> </span><span class="p">{</span>
+<span class="k">namespace</span><span class="w"> </span><span class="nn">Kinds</span><span class="w"> </span><span class="p">{</span>
+<span class="k">constexpr</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">Metadata</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">TextNote</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Contacts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">LegacyDM</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">Delete</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">Repost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span>
+<span class="w">                   </span><span class="n">Reaction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="n">Seal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">13</span><span class="p">,</span><span class="w"> </span><span class="n">ChatMessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">14</span><span class="p">,</span><span class="w"> </span><span class="n">GiftWrap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1059</span><span class="p">,</span><span class="w"> </span><span class="n">InboxRelays</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10050</span><span class="p">,</span>
+<span class="w">                   </span><span class="n">Authentication</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">22242</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="c1">/// Choose the internal shared buffer or three external receive buffers.</span>
+<span class="k">enum</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Profile</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Standard</span><span class="p">,</span><span class="w"> </span><span class="n">Psram</span><span class="w"> </span><span class="p">};</span>
+<span class="c1">/// Relay and local failures. A skipped message never reaches an event callback.</span>
+<span class="k">enum</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Error</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Configuration</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Allocation</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Oversize</span><span class="p">,</span>
+<span class="w">    </span><span class="n">PoolFull</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Timeout</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Protocol</span><span class="p">,</span>
+<span class="w">    </span><span class="n">InvalidEvent</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Disconnected</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Gap</span><span class="p">,</span>
+<span class="w">    </span><span class="n">AuthRequired</span><span class="p">,</span>
+<span class="w">    </span><span class="n">AuthDenied</span><span class="p">,</span>
+<span class="w">    </span><span class="n">InboxUnavailable</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Busy</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Crypto</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Closed</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Notice</span>
+<span class="p">};</span>
+<span class="c1">/// DeliveryUnknown means a relay may have stored the event.</span>
+<span class="k">enum</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Delivery</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Accepted</span><span class="p">,</span><span class="w"> </span><span class="n">Rejected</span><span class="p">,</span><span class="w"> </span><span class="n">NotSent</span><span class="p">,</span><span class="w"> </span><span class="n">DeliveryUnknown</span><span class="w"> </span><span class="p">};</span>
+<span class="c1">/// Identify results for a public event or one of two private copies.</span>
+<span class="k">enum</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Copy</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Public</span><span class="p">,</span><span class="w"> </span><span class="n">Recipient</span><span class="p">,</span><span class="w"> </span><span class="n">Sender</span><span class="w"> </span><span class="p">};</span>
+<span class="c1">/// Counters since begin(). Receive bytes count in-progress payloads, excluding TLS.</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Stats</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">messages</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">delivered</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">invalid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">duplicates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">oversize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">exhausted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">             </span><span class="n">allocationsFailed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">timeouts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">reconnects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">gaps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">liveRx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">peakRx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">reservedRx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">liveTx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">peakTx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">connected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">pendingResults</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">longestRecoveryMs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">};</span>
+<span class="c1">// Owned, move-only text. Valid until reset, move or destruction.</span>
+<span class="c1">/// Move-only, NUL-terminated storage. An empty success is distinct from an unset value.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Text</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">ptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="cp">#ifndef ARDUINO_ARCH_ESP32</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">externalStorage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="cp">#endif</span>
+
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Text</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
+<span class="w">    </span><span class="o">~</span><span class="n">Text</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">reset</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Text</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Text</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">delete</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Text</span><span class="w"> </span><span class="o">&amp;</span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Text</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">delete</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Text</span><span class="p">(</span><span class="n">Text</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="n">rhs</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">Text</span><span class="w"> </span><span class="o">&amp;&amp;&gt;</span><span class="p">(</span><span class="n">rhs</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Text</span><span class="w"> </span><span class="o">&amp;</span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="n">Text</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="n">rhs</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">reset</span><span class="p">();</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">resize</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">bytes</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">external</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">assign</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">str</span><span class="p">);</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="nf">c_str</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">ptr</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">ptr</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="nf">data</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">ptr</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="nf">size</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">length</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="k">operator</span><span class="w"> </span><span class="kt">bool</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">ptr</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">detail</span><span class="w"> </span><span class="p">{</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">PeerEntry</span><span class="p">;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PeerKey</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="c1">/// Owns a secret scalar. Keep the key alive and unchanged while attached to a client.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Key</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">bytes</span><span class="p">[</span><span class="mi">32</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">pub</span><span class="p">[</span><span class="mi">65</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">capacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">    </span><span class="k">mutable</span><span class="w"> </span><span class="n">detail</span><span class="o">::</span><span class="n">PeerEntry</span><span class="w"> </span><span class="o">*</span><span class="n">entries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="k">friend</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">detail</span><span class="o">::</span><span class="n">PeerKey</span><span class="p">;</span>
+
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Key</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Key</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Key</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">delete</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Key</span><span class="w"> </span><span class="o">&amp;</span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Key</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">delete</span><span class="p">;</span>
+<span class="w">    </span><span class="o">~</span><span class="n">Key</span><span class="p">();</span>
+<span class="w">    </span><span class="c1">/// Import a 64-character lowercase hex secret. Invalid input clears the key.</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">secretHex</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">/// Create a disposable identity. On ESP32 initialize Wi-Fi before using randomness.</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">generate</span><span class="p">();</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="nf">publicKey</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">pub</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">sign</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">digest</span><span class="p">[</span><span class="mi">32</span><span class="p">],</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">signature</span><span class="p">[</span><span class="mi">64</span><span class="p">])</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">sharedSecret</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">peer</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">out</span><span class="p">[</span><span class="mi">32</span><span class="p">])</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">/// Cache 0–8 peer/protocol entries. Defaults to two on first use. Zero disables caching.</span>
+<span class="w">    </span><span class="c1">/// Holds NIP-44 conversation keys, or the AES key for legacy NIP-04 use.</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">setPeerCacheSize</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="n">entries</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">/// Wipe and free all entries immediately. The configured capacity is unchanged.</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">clearPeerCache</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">/// Expire entries idle for five minutes. Client::loop() does this for an attached key.</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">prunePeerCache</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+
+<span class="w">  </span><span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">init</span><span class="p">();</span>
+<span class="p">};</span>
+
+<span class="c1">// Each tag is a null-terminated array of fields. End the tag list with nullptr.</span>
+<span class="k">using</span><span class="w"> </span><span class="n">Tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">Tags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Tag</span><span class="w"> </span><span class="o">*</span><span class="p">;</span>
+<span class="c1">/// Borrowed view over an event. Never retain its pointers beyond the callback.</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Event</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">pubkey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">content</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">sig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">createdAt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Tags</span><span class="w"> </span><span class="n">tags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">hasTag</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="p">};</span>
+<span class="c1">/// Sign an event object. Reserve another ten bytes for the publish envelope.</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">signEvent</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Key</span><span class="w"> </span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">kind</span><span class="p">,</span><span class="w"> </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">timestamp</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">content</span><span class="p">,</span><span class="w"> </span><span class="n">Tags</span><span class="w"> </span><span class="n">tags</span><span class="p">,</span>
+<span class="w">               </span><span class="n">Text</span><span class="w"> </span><span class="o">&amp;</span><span class="n">json</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">maxBytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8192</span><span class="p">);</span>
+<span class="c1">/// Verify a single JSON event object with both its canonical ID and BIP-340 signature.</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">verifyEvent</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">json</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">length</span><span class="p">);</span>
+<span class="c1">/// NIP-44 v2 payloads. Decrypt only after event signature and recipient verification.</span>
+<span class="k">namespace</span><span class="w"> </span><span class="nn">Nip44</span><span class="w"> </span><span class="p">{</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">encrypt</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Key</span><span class="w"> </span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">peer</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="n">Text</span><span class="w"> </span><span class="o">&amp;</span><span class="n">result</span><span class="p">);</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">decrypt</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Key</span><span class="w"> </span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">peer</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">payload</span><span class="p">,</span><span class="w"> </span><span class="n">Text</span><span class="w"> </span><span class="o">&amp;</span><span class="n">result</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="c1">// namespace Nip44</span>
+<span class="cp">#ifdef NOSTR_ENABLE_NIP04</span>
+<span class="c1">/// Deprecated opt-in compatibility. Decryption checks kind, recipient and signature.</span>
+<span class="k">namespace</span><span class="w"> </span><span class="nn">Nip04</span><span class="w"> </span><span class="p">{</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">encrypt</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Key</span><span class="w"> </span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">peer</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="n">Text</span><span class="w"> </span><span class="o">&amp;</span><span class="n">result</span><span class="p">);</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">decrypt</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Key</span><span class="w"> </span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Event</span><span class="w"> </span><span class="o">&amp;</span><span class="n">signedMessage</span><span class="p">,</span><span class="w"> </span><span class="n">Text</span><span class="w"> </span><span class="o">&amp;</span><span class="n">result</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="c1">// namespace Nip04</span>
+<span class="cp">#endif</span>
+<span class="c1">/// Low-level NIP-17 text gift wraps. Client handles inbox discovery and both copies.</span>
+<span class="k">namespace</span><span class="w"> </span><span class="nn">Nip17</span><span class="w"> </span><span class="p">{</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">wrap</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Key</span><span class="w"> </span><span class="o">&amp;</span><span class="n">sender</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">recipient</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">now</span><span class="p">,</span><span class="w"> </span><span class="n">Text</span><span class="w"> </span><span class="o">&amp;</span><span class="n">result</span><span class="p">,</span>
+<span class="w">          </span><span class="kt">size_t</span><span class="w"> </span><span class="n">maxBytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8192</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">senderCopy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">unwrap</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Key</span><span class="w"> </span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">json</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">length</span><span class="p">,</span><span class="w"> </span><span class="n">Text</span><span class="w"> </span><span class="o">&amp;</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">author</span><span class="p">[</span><span class="mi">65</span><span class="p">],</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">id</span><span class="p">[</span><span class="mi">65</span><span class="p">],</span>
+<span class="w">            </span><span class="kt">uint64_t</span><span class="w"> </span><span class="o">&amp;</span><span class="n">createdAt</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="c1">// namespace Nip17</span>
+<span class="c1">/// One kind and optional exact constraints. All pointed-to strings are copied at subscribe().</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Filter</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">Filter</span><span class="p">(</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Kinds</span><span class="o">::</span><span class="n">TextNote</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">kind</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">kind</span><span class="p">;</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">author</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">tagValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39;p&#39;</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">since</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">until</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">recoveryLimit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">deduplicate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="c1">/// Checked wire limits and connection policy. Keep a custom PEM alive until end().</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Config</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">Config</span><span class="p">(</span><span class="n">Profile</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Profile</span><span class="o">::</span><span class="n">Standard</span><span class="p">)</span>
+<span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">profile</span><span class="p">(</span><span class="n">p</span><span class="p">),</span><span class="w"> </span><span class="n">maxMessage</span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Profile</span><span class="o">::</span><span class="n">Psram</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">32768</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">8192</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="n">Profile</span><span class="w"> </span><span class="n">profile</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">maxMessage</span><span class="p">;</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">caCertificate</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="nb">nullptr</span><span class="p">;</span><span class="w"> </span><span class="c1">// PEM borrowed for client&#39;s lifetime. Otherwise use platform roots.</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">timeoutMs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">15000</span><span class="p">;</span>
+<span class="p">};</span>
+<span class="c1">/// Collect explicit primaries and unused backup URLs. The client copies the pool.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">RelayPool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">primary</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">url</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">backup</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">url</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="nf">count</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="nf">backups</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="nf">url</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">active</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="nf">standby</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">spare</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">active</span><span class="p">[</span><span class="mi">3</span><span class="p">][</span><span class="mi">193</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{},</span><span class="w"> </span><span class="n">spare</span><span class="p">[</span><span class="mi">3</span><span class="p">][</span><span class="mi">193</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="p">);</span>
+<span class="p">};</span>
+<span class="k">using</span><span class="w"> </span><span class="n">Subscription</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">uint32_t</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">OnEvent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">)(</span><span class="k">const</span><span class="w"> </span><span class="n">Event</span><span class="w"> </span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">relay</span><span class="p">);</span>
+<span class="k">using</span><span class="w"> </span><span class="n">OnError</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">)(</span><span class="n">Error</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">relay</span><span class="p">);</span>
+<span class="k">using</span><span class="w"> </span><span class="n">OnDelivery</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">)(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">relay</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">eventId</span><span class="p">,</span><span class="w"> </span><span class="n">Delivery</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">reason</span><span class="p">,</span><span class="w"> </span><span class="n">Copy</span><span class="p">);</span>
+<span class="k">using</span><span class="w"> </span><span class="n">OnMessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">)(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">author</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">createdAt</span><span class="p">);</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">detail</span><span class="w"> </span><span class="p">{</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">State</span><span class="p">;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Transport</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="c1">// namespace detail</span>
+<span class="c1">/// A single-owner, cooperative client. Declare at global scope in Arduino sketches.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Client</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">detail</span><span class="o">::</span><span class="n">State</span><span class="w"> </span><span class="o">*</span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="n">detail</span><span class="o">::</span><span class="n">Transport</span><span class="w"> </span><span class="o">*</span><span class="n">driver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span>
+
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Client</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
+<span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">Client</span><span class="p">(</span><span class="n">detail</span><span class="o">::</span><span class="n">Transport</span><span class="w"> </span><span class="o">&amp;</span><span class="n">transport</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">driver</span><span class="p">(</span><span class="o">&amp;</span><span class="n">transport</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="o">~</span><span class="n">Client</span><span class="p">();</span>
+<span class="w">    </span><span class="n">Client</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Client</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">delete</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Client</span><span class="w"> </span><span class="o">&amp;</span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Client</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">delete</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">/// Reserve memory before opening sockets. False means configuration or allocation failure.</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">begin</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">RelayPool</span><span class="w"> </span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Config</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Config</span><span class="p">());</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">begin</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">url</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Config</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Config</span><span class="p">());</span>
+<span class="w">    </span><span class="c1">/// Close connections, wipe the attached peer cache and discard state outside callbacks.</span>
+<span class="w">    </span><span class="c1">/// Call cancel() first for results. The identity itself remains owned by the sketch.</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">end</span><span class="p">();</span>
+<span class="w">    </span><span class="c1">/// Service each relay once, with a bounded number of reads and writes.</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">();</span>
+<span class="w">    </span><span class="c1">/// Attach a borrowed signing key. A public subscription does not need one.</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">identity</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Key</span><span class="w"> </span><span class="o">&amp;</span><span class="n">key</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">/// Allow automatic NIP-42 challenge signing only for this exact relay URL and public key.</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">allowAuth</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">relay</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">publicKey</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">onError</span><span class="p">(</span><span class="n">OnError</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">onDelivery</span><span class="p">(</span><span class="n">OnDelivery</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">/// Return a nonzero handle or zero on capacity or filter failure.</span>
+<span class="w">    </span><span class="n">Subscription</span><span class="w"> </span><span class="nf">subscribe</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Filter</span><span class="w"> </span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="n">OnEvent</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">/// Stop delivery immediately and schedule CLOSE for the active requests.</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">unsubscribe</span><span class="p">(</span><span class="n">Subscription</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">/// Verify and queue one signed event. A true return is not a relay acknowledgement.</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">publish</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">signedJson</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">relay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">retries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">/// Sign one public note with the attached identity. Retries reuse the signed payload.</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">publishNote</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">content</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">relay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">retries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">/// Listen for verified private messages on the configured monitoring relays.</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">listenDirect</span><span class="p">(</span><span class="n">OnMessage</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">/// Look up kind 10050, send each gift wrap only to an advertised inbox and restore monitoring.</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">sendDirectMessage</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">recipient</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">text</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">/// Cancel pending sends and restore any borrowed slot. Call outside callbacks.</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">cancel</span><span class="p">();</span>
+<span class="w">    </span><span class="c1">/// Borrow counters until end(). Copy the value to take a snapshot.</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Stats</span><span class="w"> </span><span class="o">&amp;</span><span class="nf">stats</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="p">};</span>
+<span class="p">}</span><span class="w"> </span><span class="c1">// namespace Nostr</span>
+</code></pre></div></details></article>
+<div class="next-links"><a href="migration.html">← Upgrade from 0.2</a><a href="testing.html">Testing →</a></div>
+</main>
+<aside aria-label="Page contents"><h2>On this page</h2><a class="h2" href="#client-lifecycle">Client lifecycle</a><a class="h3" href="#lifetimes">Lifetimes</a><a class="h2" href="#relay-pool-and-wire-limits">Relay pool and wire limits</a><a class="h2" href="#subscriptions">Subscriptions</a><a class="h2" href="#publishing">Publishing</a><a class="h2" href="#encryption-and-authentication">Encryption and authentication</a><a class="h3" href="#repeated-exchanges-with-a-peer">Repeated exchanges with a peer</a><a class="h2" href="#diagnostics">Diagnostics</a><a class="h2" href="#public-header">Public header</a></aside>
+</div>
+<dialog id="search" aria-label="Search documentation">
+<form method="dialog"><label for="query"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"/></svg></label><input type="search" id="query" placeholder="Search guides and examples" aria-label="Search terms" autocomplete="off"><button>Esc</button></form>
+<div id="matches" aria-live="polite"></div>
+</dialog>
+</body>
+</html>

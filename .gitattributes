@@ -1,0 +1,6 @@
+src/detail/secp/** linguist-vendored
+src/detail/chacha/** linguist-vendored
+gh-pages/*.html linguist-generated
+gh-pages/*.md linguist-generated
+gh-pages/llms*.txt linguist-generated
+gh-pages/search-index.js linguist-generated

@@ -1,0 +1,81 @@
+name: Nostr checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 3 * * *'
+permissions:
+  contents: read
+jobs:
+  pages:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r tools/pages/requirements.txt
+      - run: python tools/pages.py --check
+  host:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        legacy: ['OFF','ON']
+    env:
+      CC: clang
+      CXX: clang++
+      LEGACY: ${{ matrix.legacy }}
+      COVERAGE: 'ON'
+      TEST_MBEDTLS: 'ON'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y llvm clang libssl-dev libmbedtls-dev
+      - run: tools/check.sh
+      - name: Nightly seeded relay simulation
+        if: github.event_name == 'schedule'
+        run: |
+          set -o pipefail
+          build/sim 20231218 100000 --trace build/replay.csv 2>&1 | tee build/simulation.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checks-${{ matrix.legacy }}
+          path: |
+            build/coverage.txt
+            build/Testing/Temporary/LastTest.log
+            build/replay.csv
+            build/simulation.log
+  sketches:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        builder: [arduino, pio]
+        board: [s3, standard]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+        if: matrix.builder == 'arduino'
+      - name: Install Arduino board and display driver
+        if: matrix.builder == 'arduino'
+        run: |
+          url=https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index --additional-urls "$url"
+          arduino-cli core install esp32:esp32@2.0.17 --additional-urls "$url"
+          arduino-cli lib install 'GFX Library for Arduino@1.4.7'
+      - if: matrix.builder == 'pio'
+        run: pipx install platformio
+      - if: matrix.builder == 'arduino'
+        run: python3 tools/examples.py arduino ${{ matrix.board == 'standard' && '--standard' || '' }}
+      - if: matrix.builder == 'pio'
+        run: python3 tools/projects.py --compile ${{ matrix.board == 'standard' && 'esp32dev' || 'lilygo-t-display-s3' }}
+      - name: Compile from the distribution ZIP
+        if: matrix.builder == 'arduino' && matrix.board == 'standard'
+        run: |
+          python3 tools/package.py
+          unzip -q build/Nostr-*.zip -d "$RUNNER_TEMP/libraries"
+          cp -r "$RUNNER_TEMP/libraries/Nostr/examples/ReadNote" "$RUNNER_TEMP/ReadNote"
+          arduino-cli compile -b esp32:esp32:esp32 --libraries "$RUNNER_TEMP/libraries" "$RUNNER_TEMP/ReadNote"

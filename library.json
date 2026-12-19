@@ -1,30 +1,33 @@
 {
-    "authors": [
-        {
-            "maintainer": true,
-            "name": "BlackCoffee",
-            "url": "https://github.com/blackcoffeexbt"
-        }
-    ],
-    "description": "Nostr Client for Arduino",
-    "export": {
-        "exclude": [
-            "tests"
-        ]
-    },
-    "frameworks": "arduino",
-    "keywords": "web, client, websocket, nostr",
-    "license": "MIT",
-    "name": "Nostr",
-    "platforms": "espressif32",
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/lnbits/arduino-nostr"
-    },
-    "version": "0.2.0",
-    "dependencies": {
-        "ArduinoJson": "^6.21.1",
-        "uBitcoin": "^0.2.0",
-        "WebSockets": "^2.3.5"
+  "authors": [
+    {
+      "maintainer": true,
+      "name": "BlackCoffee",
+      "url": "https://github.com/blackcoffeexbt"
     }
+  ],
+  "description": "Verified Nostr events, secure WebSocket relay pools and private messaging for Arduino ESP32.",
+  "export": {
+    "exclude": [
+      ".local",
+      ".pio",
+      "build*",
+      "tests",
+      "gh-pages",
+      "tools",
+      "bin",
+      ".github"
+    ]
+  },
+  "frameworks": "arduino",
+  "keywords": "web, client, websocket, nostr",
+  "license": "MIT",
+  "name": "Nostr",
+  "platforms": "espressif32",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lnbits/arduino-nostr"
+  },
+  "version": "2.0.0-beta.1",
+  "headers": "Nostr.h"
 }
